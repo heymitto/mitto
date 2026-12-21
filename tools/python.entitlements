@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The packed guard's Python opens the camera (hardened runtime asks for this, as it does for the app). -->
+	<key>com.apple.security.device.camera</key>
+	<true/>
+</dict>
+</plist>

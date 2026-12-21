@@ -1,0 +1,651 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0E3D4C0A2228D2317B2F103F /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 2492D261DF7F2CB3DBF1B32B /* background.js */; };
+		1596FF1E0250B9A09A1FA022 /* BLEMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20DC18A73BB1CFEA987E0927 /* BLEMessage.swift */; };
+		166DB9BBFD679E2C31F7BEB1 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 00EA982BC8EE54125D30EE4A /* manifest.json */; };
+		27C550A6D7C638D05A5B91EB /* Tell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C541063473D696C24D1B1D4 /* Tell.swift */; };
+		2C7B3CDAB783DCA5B26BF50D /* Live.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0703D772C27EAE4A2E0906C /* Live.swift */; };
+		586E97FCB6E5DF864AE1C948 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = 8D4FFDB6657AFBA7A82465D8 /* content.js */; };
+		5B91E623771D8E5B787FE336 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9A03CE054E6CD8CFE84DD3 /* App.swift */; };
+		5F4EA60B0322A7B15360AA20 /* Cloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847BECF1A3B999131274B1EC /* Cloud.swift */; };
+		670E7D9764DDCF848743D27C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D18D0BA32B8DB87C6DF9DE9C /* Assets.xcassets */; };
+		77BA742CF4E105AC7507B7B7 /* NailGuardSafari.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5F747ADB0295D4D64391B298 /* NailGuardSafari.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7A2D966098E0A2FDC7C23DC1 /* Icons in Resources */ = {isa = PBXBuildFile; fileRef = AF3CB19FE6A7491DAA9C0F68 /* Icons */; };
+		8EBEE21D2B776A66392D2D70 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16D758AC1F51570F4A3092F6 /* Theme.swift */; };
+		9F5FDAB5BB0BA211A1FD4D79 /* Today.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6321D42F61C711B0FA10D9B /* Today.swift */; };
+		A5FEC3B12DBC442DDC1021B1 /* BLEMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20DC18A73BB1CFEA987E0927 /* BLEMessage.swift */; };
+		AEC21F062DB76D580C311340 /* BLEWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6329B786174AB759E91C8CA /* BLEWriter.swift */; };
+		B9FB366AAE78B58403A6CF77 /* Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 096D87B150E0C1F1F4B6AE4D /* Home.swift */; };
+		BD5A1D08F988EAD95EC55C4E /* Tell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C541063473D696C24D1B1D4 /* Tell.swift */; };
+		CDC3B7AAC49AF40519DE8FD6 /* NailGuardWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2FFBDACD99F188A183AC2EE1 /* NailGuardWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D60335ED6D48C9A016AB4D89 /* GuardSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A34FFF0B07A290880D0EAB37 /* GuardSettings.swift */; };
+		D68F8A5418BDEF9A2C764F57 /* BLEWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6329B786174AB759E91C8CA /* BLEWriter.swift */; };
+		E0C4FED17356ED848699E550 /* Widget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C2CE9627580B196536E50F /* Widget.swift */; };
+		E3D5B08EB53BB8BC727A5A52 /* Today.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6321D42F61C711B0FA10D9B /* Today.swift */; };
+		E94D9C5EDE883A3AB9350522 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22C1AE7CE17A762CB59A1B99 /* SafariWebExtensionHandler.swift */; };
+		EAC840DD700719EE5DA8E14F /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 7A3FA62C5E4EF9103757A01C /* Localizable.strings */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		919B88C83813073C90F77A1C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D7CF74D86B068F99923D298E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EDEB373CFD562EFE905DF2F1;
+			remoteInfo = NailGuardSafari;
+		};
+		E64B1486F75DE3CC68235785 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D7CF74D86B068F99923D298E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 17187FD85850E3F93D106A63;
+			remoteInfo = NailGuardWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		5AB41F7C8AB5BDBB62E48D68 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				77BA742CF4E105AC7507B7B7 /* NailGuardSafari.appex in Embed Foundation Extensions */,
+				CDC3B7AAC49AF40519DE8FD6 /* NailGuardWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		00EA982BC8EE54125D30EE4A /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
+		0636749ADDE1E61C0AADCBC2 /* NailGuardLink.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NailGuardLink.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		096D87B150E0C1F1F4B6AE4D /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
+		13113007462B69DFC31BF6B6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		16D758AC1F51570F4A3092F6 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		20DC18A73BB1CFEA987E0927 /* BLEMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEMessage.swift; sourceTree = "<group>"; };
+		22C1AE7CE17A762CB59A1B99 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		2492D261DF7F2CB3DBF1B32B /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = background.js; sourceTree = "<group>"; };
+		2FFBDACD99F188A183AC2EE1 /* NailGuardWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = NailGuardWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F747ADB0295D4D64391B298 /* NailGuardSafari.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = NailGuardSafari.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		6B9A03CE054E6CD8CFE84DD3 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		7A3FA62C5E4EF9103757A01C /* Localizable.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = Localizable.strings; path = he.lproj/Localizable.strings; sourceTree = "<group>"; };
+		847BECF1A3B999131274B1EC /* Cloud.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cloud.swift; sourceTree = "<group>"; };
+		8D4FFDB6657AFBA7A82465D8 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = content.js; sourceTree = "<group>"; };
+		9C541063473D696C24D1B1D4 /* Tell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tell.swift; sourceTree = "<group>"; };
+		A0703D772C27EAE4A2E0906C /* Live.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Live.swift; sourceTree = "<group>"; };
+		A34FFF0B07A290880D0EAB37 /* GuardSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuardSettings.swift; sourceTree = "<group>"; };
+		A6329B786174AB759E91C8CA /* BLEWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEWriter.swift; sourceTree = "<group>"; };
+		AF3CB19FE6A7491DAA9C0F68 /* Icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Icons; path = ../../app/Icons; sourceTree = SOURCE_ROOT; };
+		C50E42FD4A44025530EBE9F7 /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
+		D0C2CE9627580B196536E50F /* Widget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widget.swift; sourceTree = "<group>"; };
+		D18D0BA32B8DB87C6DF9DE9C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E6321D42F61C711B0FA10D9B /* Today.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Today.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		159BE6FE4B08B6BA5671C8FD /* Safari */ = {
+			isa = PBXGroup;
+			children = (
+				22C1AE7CE17A762CB59A1B99 /* SafariWebExtensionHandler.swift */,
+			);
+			path = Safari;
+			sourceTree = "<group>";
+		};
+		3515D281CCEB372D41DFDD26 = {
+			isa = PBXGroup;
+			children = (
+				D18D0BA32B8DB87C6DF9DE9C /* Assets.xcassets */,
+				AF3CB19FE6A7491DAA9C0F68 /* Icons */,
+				E2A170C9FDB16399C4158126 /* ble_link */,
+				AAC5A52D2BA5985D2C041CFB /* Resources */,
+				159BE6FE4B08B6BA5671C8FD /* Safari */,
+				B2BF9F37A6409C9A8F197861 /* Shared */,
+				FA72289C9CA4D868343724C2 /* Sources */,
+				ED9BC8D327BCE84C105530AC /* Widget */,
+				4E87CCF71FE0F9974F3E24AE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4E87CCF71FE0F9974F3E24AE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0636749ADDE1E61C0AADCBC2 /* NailGuardLink.app */,
+				5F747ADB0295D4D64391B298 /* NailGuardSafari.appex */,
+				2FFBDACD99F188A183AC2EE1 /* NailGuardWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AAC5A52D2BA5985D2C041CFB /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				2492D261DF7F2CB3DBF1B32B /* background.js */,
+				8D4FFDB6657AFBA7A82465D8 /* content.js */,
+				00EA982BC8EE54125D30EE4A /* manifest.json */,
+			);
+			name = Resources;
+			path = Safari/Resources;
+			sourceTree = "<group>";
+		};
+		B2BF9F37A6409C9A8F197861 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				847BECF1A3B999131274B1EC /* Cloud.swift */,
+				A34FFF0B07A290880D0EAB37 /* GuardSettings.swift */,
+				16D758AC1F51570F4A3092F6 /* Theme.swift */,
+				E6321D42F61C711B0FA10D9B /* Today.swift */,
+			);
+			name = Shared;
+			path = ../../app/Shared;
+			sourceTree = "<group>";
+		};
+		E2A170C9FDB16399C4158126 /* ble_link */ = {
+			isa = PBXGroup;
+			children = (
+				20DC18A73BB1CFEA987E0927 /* BLEMessage.swift */,
+			);
+			name = ble_link;
+			path = ..;
+			sourceTree = "<group>";
+		};
+		ED9BC8D327BCE84C105530AC /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				13113007462B69DFC31BF6B6 /* Info.plist */,
+				7A3FA62C5E4EF9103757A01C /* Localizable.strings */,
+				C50E42FD4A44025530EBE9F7 /* Widget.entitlements */,
+				D0C2CE9627580B196536E50F /* Widget.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		FA72289C9CA4D868343724C2 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				6B9A03CE054E6CD8CFE84DD3 /* App.swift */,
+				A6329B786174AB759E91C8CA /* BLEWriter.swift */,
+				096D87B150E0C1F1F4B6AE4D /* Home.swift */,
+				A0703D772C27EAE4A2E0906C /* Live.swift */,
+				9C541063473D696C24D1B1D4 /* Tell.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		17187FD85850E3F93D106A63 /* NailGuardWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 87EFCE0D07052D80EA2B2036 /* Build configuration list for PBXNativeTarget "NailGuardWidget" */;
+			buildPhases = (
+				55F94D3F4296D1E741D41360 /* Sources */,
+				71827D9BE45A3B2A7A605252 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NailGuardWidget;
+			packageProductDependencies = (
+			);
+			productName = NailGuardWidget;
+			productReference = 2FFBDACD99F188A183AC2EE1 /* NailGuardWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		57589619DC66D443E5686BA1 /* NailGuardLink */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DD1614102C87173B1E6E68CD /* Build configuration list for PBXNativeTarget "NailGuardLink" */;
+			buildPhases = (
+				C25F5672BB2986AE1D8F61B5 /* Sources */,
+				1A600D630F264F993ED29925 /* Resources */,
+				5AB41F7C8AB5BDBB62E48D68 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				70F3EFA7EB10A87B3F251932 /* PBXTargetDependency */,
+				89A63D3038E8ECC5B81AF42F /* PBXTargetDependency */,
+			);
+			name = NailGuardLink;
+			packageProductDependencies = (
+			);
+			productName = NailGuardLink;
+			productReference = 0636749ADDE1E61C0AADCBC2 /* NailGuardLink.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EDEB373CFD562EFE905DF2F1 /* NailGuardSafari */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 831D880047C2658AC7AB75FB /* Build configuration list for PBXNativeTarget "NailGuardSafari" */;
+			buildPhases = (
+				5456DB3D2C2B6280166C2CAD /* Sources */,
+				6BD5F27487C6D4ED8E20F355 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NailGuardSafari;
+			packageProductDependencies = (
+			);
+			productName = NailGuardSafari;
+			productReference = 5F747ADB0295D4D64391B298 /* NailGuardSafari.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D7CF74D86B068F99923D298E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					17187FD85850E3F93D106A63 = {
+						DevelopmentTeam = QAM2ST2PHQ;
+						ProvisioningStyle = Automatic;
+					};
+					57589619DC66D443E5686BA1 = {
+						DevelopmentTeam = QAM2ST2PHQ;
+						ProvisioningStyle = Automatic;
+					};
+					EDEB373CFD562EFE905DF2F1 = {
+						DevelopmentTeam = QAM2ST2PHQ;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = FCB7FBF21A6FA0E8600E7523 /* Build configuration list for PBXProject "NailGuardLink" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				he,
+			);
+			mainGroup = 3515D281CCEB372D41DFDD26;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4E87CCF71FE0F9974F3E24AE /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				57589619DC66D443E5686BA1 /* NailGuardLink */,
+				EDEB373CFD562EFE905DF2F1 /* NailGuardSafari */,
+				17187FD85850E3F93D106A63 /* NailGuardWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1A600D630F264F993ED29925 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				670E7D9764DDCF848743D27C /* Assets.xcassets in Resources */,
+				7A2D966098E0A2FDC7C23DC1 /* Icons in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6BD5F27487C6D4ED8E20F355 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0E3D4C0A2228D2317B2F103F /* background.js in Resources */,
+				586E97FCB6E5DF864AE1C948 /* content.js in Resources */,
+				166DB9BBFD679E2C31F7BEB1 /* manifest.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		71827D9BE45A3B2A7A605252 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EAC840DD700719EE5DA8E14F /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5456DB3D2C2B6280166C2CAD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1596FF1E0250B9A09A1FA022 /* BLEMessage.swift in Sources */,
+				D68F8A5418BDEF9A2C764F57 /* BLEWriter.swift in Sources */,
+				E94D9C5EDE883A3AB9350522 /* SafariWebExtensionHandler.swift in Sources */,
+				BD5A1D08F988EAD95EC55C4E /* Tell.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		55F94D3F4296D1E741D41360 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9F5FDAB5BB0BA211A1FD4D79 /* Today.swift in Sources */,
+				E0C4FED17356ED848699E550 /* Widget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C25F5672BB2986AE1D8F61B5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5B91E623771D8E5B787FE336 /* App.swift in Sources */,
+				A5FEC3B12DBC442DDC1021B1 /* BLEMessage.swift in Sources */,
+				AEC21F062DB76D580C311340 /* BLEWriter.swift in Sources */,
+				5F4EA60B0322A7B15360AA20 /* Cloud.swift in Sources */,
+				D60335ED6D48C9A016AB4D89 /* GuardSettings.swift in Sources */,
+				B9FB366AAE78B58403A6CF77 /* Home.swift in Sources */,
+				2C7B3CDAB783DCA5B26BF50D /* Live.swift in Sources */,
+				27C550A6D7C638D05A5B91EB /* Tell.swift in Sources */,
+				8EBEE21D2B776A66392D2D70 /* Theme.swift in Sources */,
+				E3D5B08EB53BB8BC727A5A52 /* Today.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		70F3EFA7EB10A87B3F251932 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EDEB373CFD562EFE905DF2F1 /* NailGuardSafari */;
+			targetProxy = 919B88C83813073C90F77A1C /* PBXContainerItemProxy */;
+		};
+		89A63D3038E8ECC5B81AF42F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 17187FD85850E3F93D106A63 /* NailGuardWidget */;
+			targetProxy = E64B1486F75DE3CC68235785 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0914EC494DE09790A11E814E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/Widget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QAM2ST2PHQ;
+				INFOPLIST_FILE = Widget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nailguard.link.widget;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		1760EE838DB7A3734932FAFC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/Widget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QAM2ST2PHQ;
+				INFOPLIST_FILE = Widget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nailguard.link.widget;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		21DDD1B57EC27ECFB7BD063F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QAM2ST2PHQ;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nailguard.link;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		6C35DFF280C5E558DEB871B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QAM2ST2PHQ;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nailguard.link;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		988DCE6B277A09FACC9D983F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QAM2ST2PHQ;
+				INFOPLIST_FILE = Safari/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nailguard.link.safari;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		BE213342C9CE8A1BC506F6F4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E5B5424C3F1CCEC1FE312194 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QAM2ST2PHQ;
+				INFOPLIST_FILE = Safari/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nailguard.link.safari;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		F141320B0322EE22FDA243F6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		831D880047C2658AC7AB75FB /* Build configuration list for PBXNativeTarget "NailGuardSafari" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				988DCE6B277A09FACC9D983F /* Debug */,
+				E5B5424C3F1CCEC1FE312194 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		87EFCE0D07052D80EA2B2036 /* Build configuration list for PBXNativeTarget "NailGuardWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0914EC494DE09790A11E814E /* Debug */,
+				1760EE838DB7A3734932FAFC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DD1614102C87173B1E6E68CD /* Build configuration list for PBXNativeTarget "NailGuardLink" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6C35DFF280C5E558DEB871B3 /* Debug */,
+				21DDD1B57EC27ECFB7BD063F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FCB7FBF21A6FA0E8600E7523 /* Build configuration list for PBXProject "NailGuardLink" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BE213342C9CE8A1BC506F6F4 /* Debug */,
+				F141320B0322EE22FDA243F6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D7CF74D86B068F99923D298E /* Project object */;
+}

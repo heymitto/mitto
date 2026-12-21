@@ -1,0 +1,40 @@
+.venv/
+bites.csv
+__pycache__/
+.pytest_cache/
+# Numbers about your face, habits and phone use, and the iPhone key: never in the repo.
+*.csv
+sessions/
+marks/
+posture.json
+calibrate
+paused
+iphone_key
+camera_only
+apps/
+relay.log
+ble_link/relay.log
+ble.log
+mark_wrong
+mark_missed
+posture.off.json
+ble_phone
+# Built apps, Xcode output and logs: rebuilt or rewritten, never source.
+*.app/
+*.xcresult/
+xcuserdata/
+*.log
+*.log.mark
+.DS_Store
+home_networks.json
+ble_key
+settings.json
+ble_link/shots/
+# The widget push key (developer.apple.com): never in the repo.
+apns.p8
+apns.json
+# tools/pack.sh output
+build/
+
+# iPhone app icons, fetched by tools/app_icons.py
+app/Icons/*.png

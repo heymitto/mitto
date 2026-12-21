@@ -1,0 +1,96 @@
+name: NailGuardLink
+options:
+  bundleIdPrefix: dev.nailguard
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+targets:
+  NailGuardLink:
+    type: application
+    platform: iOS
+    sources: [Sources, Assets.xcassets, ../BLEMessage.swift, ../../app/Shared/Today.swift, ../../app/Shared/GuardSettings.swift, ../../app/Shared/Cloud.swift, ../../app/Shared/Theme.swift, ../../app/Shared/Pictures.swift,
+              {path: ../../app/Icons, type: folder}]
+    entitlements:
+      path: App.entitlements
+      properties:
+        com.apple.developer.icloud-container-identifiers: [iCloud.dev.nailguard.link]
+        com.apple.developer.icloud-services: [CloudKit]
+        aps-environment: development
+    dependencies:
+      - target: NailGuardSafari
+      - target: NailGuardWidget
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Mitto
+        NSBluetoothAlwaysUsageDescription: Mitto tells your Mac when a phone app opens or closes. Nothing else is sent.
+        UILaunchScreen: {}
+        UIBackgroundModes: [bluetooth-central, bluetooth-peripheral, remote-notification]
+        NSLocalNetworkUsageDescription: Mitto tells the Mac on your home Wi-Fi when a phone app opens or closes.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.nailguard.link
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        DEVELOPMENT_TEAM: QAM2ST2PHQ
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+  NailGuardSafari:  # Safari extension: the fixed list of sites in Safari/Resources/manifest.json
+    type: app-extension
+    platform: iOS
+    sources:
+      - Safari/SafariWebExtensionHandler.swift
+      - path: Safari/Resources
+        buildPhase: resources
+      - Sources/Tell.swift
+      - Sources/BLEWriter.swift
+      - ../BLEMessage.swift
+    info:
+      path: Safari/Info.plist
+      properties:
+        CFBundleDisplayName: Mitto
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+        NSBluetoothAlwaysUsageDescription: Mitto tells your Mac when a listed site opens or closes in Safari. Nothing else is sent.
+        NSLocalNetworkUsageDescription: Mitto tells the Mac on your home Wi-Fi when a listed site opens or closes in Safari.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.nailguard.link.safari
+        DEVELOPMENT_TEAM: QAM2ST2PHQ
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+  NailGuardWidget:  # board 5A: the Mac's counts today (Widget/Widget.swift)
+    type: app-extension
+    platform: iOS
+    sources: [Widget, ../../app/Shared/Today.swift]
+    entitlements:
+      path: Widget/Widget.entitlements
+      properties:
+        com.apple.developer.icloud-container-identifiers: [iCloud.dev.nailguard.link]
+        com.apple.developer.icloud-services: [CloudKit]
+        aps-environment: development  # the Mac's widget pushes (Widget.swift TodayPush), debug build
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Mitto
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.nailguard.link.widget
+        DEVELOPMENT_TEAM: QAM2ST2PHQ
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "26.0"  # widget pushes are iOS 26; on older iPhones the app runs, the widget doesn't
+schemes:
+  NailGuardLink:
+    build:
+      targets:
+        NailGuardLink: all

@@ -1,0 +1,636 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03A611C9133FB9F3A633CA93 /* Merge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B6D859420CAD30DFD043548 /* Merge.swift */; };
+		1333BB8AE2C7A4F37EC7F3E3 /* Cloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = A83E7F04FFAB519CF83D9D3A /* Cloud.swift */; };
+		13DA1353F6089D41A8C9C7D2 /* Today.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0601B0537772AB8FDD4961A /* Today.swift */; };
+		1C1ECD0A894AC3209143689D /* GuardSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73DA74B62FE7492C1BF51E0C /* GuardSettings.swift */; };
+		292AA328B94410DD4245C824 /* PhoneSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31124252E6FA16266728998F /* PhoneSync.swift */; };
+		31F766C5C99AC4CC2BEC6D53 /* GuardSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73DA74B62FE7492C1BF51E0C /* GuardSettings.swift */; };
+		4C9FCDBFEC685B3089C0C2EB /* Guard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3286122529F6FF6209F693BB /* Guard.swift */; };
+		52C12D7F7D5314F3AD240171 /* Widget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 151C3B3CD2972426640121BA /* Widget.swift */; };
+		544EFB48685F48BB7047FD8C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CB741FF178BB482A030DC05 /* SettingsView.swift */; };
+		5646CD4F67C1FF3294101A63 /* Pictures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ED80169E38D5FDF901F7552 /* Pictures.swift */; };
+		61E73EC9B944F7D9EA697FA5 /* Mark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3BC3C6987181D6273439A47 /* Mark.swift */; };
+		6687F58389296A8DD438F8DE /* Today.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0601B0537772AB8FDD4961A /* Today.swift */; };
+		71101C6753E6562590401964 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CDD3258BE3A33C1F36D035D /* Assets.xcassets */; };
+		72460E83B5EE9147892210E1 /* Cloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = A83E7F04FFAB519CF83D9D3A /* Cloud.swift */; };
+		72C32AD6B7D622058A504544 /* MergeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43BB83BEE022CC885F2C1837 /* MergeTests.swift */; };
+		75AF6FF94C697E5B28F30F6A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F850BAC21990F3A437942E03 /* Theme.swift */; };
+		8DC40E53ADF028C31DB07056 /* Pictures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ED80169E38D5FDF901F7552 /* Pictures.swift */; };
+		8F969F853A8136F47ABB0E32 /* Icons in Resources */ = {isa = PBXBuildFile; fileRef = 8FF3E639DEDD81583E098DBC /* Icons */; };
+		95333553AC24AF27E749314B /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F850BAC21990F3A437942E03 /* Theme.swift */; };
+		9BDDB6C32DEA8781284A17EA /* Morning.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7578E230BC3AF2417F38BDB /* Morning.swift */; };
+		A0E5FB60F7B70A4E55402048 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F850BAC21990F3A437942E03 /* Theme.swift */; };
+		A4519C1B72D4B561109F703F /* Wings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C4E61CE33142DB1DCA92A79 /* Wings.swift */; };
+		AC4576774F54FF01096196A2 /* Cloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = A83E7F04FFAB519CF83D9D3A /* Cloud.swift */; };
+		ACD8046E1B4397785D342649 /* Connect.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D64B8D2F1C1F8C27DA2B4C3 /* Connect.swift */; };
+		AE72AE4594DE3FF644ACDAFF /* Today.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0601B0537772AB8FDD4961A /* Today.swift */; };
+		B5061727022D5BD9253419AB /* Pictures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ED80169E38D5FDF901F7552 /* Pictures.swift */; };
+		BD4F25139814E67D232339CF /* Drawings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043B036CA9286DC955E93D26 /* Drawings.swift */; };
+		BD53432B0A90E8A4E9C83F09 /* Merge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B6D859420CAD30DFD043548 /* Merge.swift */; };
+		C473462B9711900A61793540 /* NailGuardWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F5D1D2FA7BDD9FEB4B652B13 /* NailGuardWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C90CB066AFEC4ED877105E92 /* GuardSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73DA74B62FE7492C1BF51E0C /* GuardSettings.swift */; };
+		E05196498BAD9AF8379629A0 /* SettingsPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = D68925418AF57C09F13A687F /* SettingsPages.swift */; };
+		ECA6CEAD2925005B72CB6F61 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5914D387603AE21A27BA8BF /* Store.swift */; };
+		ED5B0FD8AFC89A93CC0C9710 /* Cue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55EF4BE6511A3537057879BF /* Cue.swift */; };
+		F75C94B26F0F46CDB3C01135 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = B655A06E43DF780694CA3C45 /* App.swift */; };
+		FFB94664C1BC427D5DAFE33B /* Merge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B6D859420CAD30DFD043548 /* Merge.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9B1BFB6BF36A95B5A4775678 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BDEEC17E2345CBD2E8BAA00D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5154F2E3551A950A98E19FEF;
+			remoteInfo = NailGuardWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		73383AA92E09A7B87792BDA4 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C473462B9711900A61793540 /* NailGuardWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		043B036CA9286DC955E93D26 /* Drawings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Drawings.swift; sourceTree = "<group>"; };
+		10C46B3FCBE60853EBF90FDF /* NailGuard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NailGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		151C3B3CD2972426640121BA /* Widget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widget.swift; sourceTree = "<group>"; };
+		1ADAD094E474DBBB447B9B18 /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
+		31124252E6FA16266728998F /* PhoneSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSync.swift; sourceTree = "<group>"; };
+		3286122529F6FF6209F693BB /* Guard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Guard.swift; sourceTree = "<group>"; };
+		3CB741FF178BB482A030DC05 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		43BB83BEE022CC885F2C1837 /* MergeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MergeTests.swift; sourceTree = "<group>"; };
+		475EE61F89BAB791E6F5D605 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		55EF4BE6511A3537057879BF /* Cue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cue.swift; sourceTree = "<group>"; };
+		5D64B8D2F1C1F8C27DA2B4C3 /* Connect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Connect.swift; sourceTree = "<group>"; };
+		6CDD3258BE3A33C1F36D035D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		73DA74B62FE7492C1BF51E0C /* GuardSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuardSettings.swift; sourceTree = "<group>"; };
+		7ED80169E38D5FDF901F7552 /* Pictures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pictures.swift; sourceTree = "<group>"; };
+		8FF3E639DEDD81583E098DBC /* Icons */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Icons; sourceTree = SOURCE_ROOT; };
+		9B6D859420CAD30DFD043548 /* Merge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Merge.swift; sourceTree = "<group>"; };
+		9C4E61CE33142DB1DCA92A79 /* Wings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wings.swift; sourceTree = "<group>"; };
+		A83E7F04FFAB519CF83D9D3A /* Cloud.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cloud.swift; sourceTree = "<group>"; };
+		B655A06E43DF780694CA3C45 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		C3BC3C6987181D6273439A47 /* Mark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mark.swift; sourceTree = "<group>"; };
+		C5914D387603AE21A27BA8BF /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		D68925418AF57C09F13A687F /* SettingsPages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPages.swift; sourceTree = "<group>"; };
+		E0601B0537772AB8FDD4961A /* Today.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Today.swift; sourceTree = "<group>"; };
+		E7578E230BC3AF2417F38BDB /* Morning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Morning.swift; sourceTree = "<group>"; };
+		EEA866AA8EE82FED196E2B91 /* NailGuardTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NailGuardTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F5D1D2FA7BDD9FEB4B652B13 /* NailGuardWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NailGuardWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F850BAC21990F3A437942E03 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2BCE0A07B7FD195A47700842 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				10C46B3FCBE60853EBF90FDF /* NailGuard.app */,
+				EEA866AA8EE82FED196E2B91 /* NailGuardTests.xctest */,
+				F5D1D2FA7BDD9FEB4B652B13 /* NailGuardWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		332DE662A668B83AA4B89155 = {
+			isa = PBXGroup;
+			children = (
+				6CDD3258BE3A33C1F36D035D /* Assets.xcassets */,
+				8FF3E639DEDD81583E098DBC /* Icons */,
+				F0DC00581F92AA068B0629DD /* Shared */,
+				ABC0A528D36EA808748B2284 /* Sources */,
+				D2E9491155C57E2B7E618697 /* Tests */,
+				EF716D07B8429446DC21A10A /* Widget */,
+				2BCE0A07B7FD195A47700842 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		ABC0A528D36EA808748B2284 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				B655A06E43DF780694CA3C45 /* App.swift */,
+				5D64B8D2F1C1F8C27DA2B4C3 /* Connect.swift */,
+				55EF4BE6511A3537057879BF /* Cue.swift */,
+				043B036CA9286DC955E93D26 /* Drawings.swift */,
+				3286122529F6FF6209F693BB /* Guard.swift */,
+				C3BC3C6987181D6273439A47 /* Mark.swift */,
+				E7578E230BC3AF2417F38BDB /* Morning.swift */,
+				31124252E6FA16266728998F /* PhoneSync.swift */,
+				D68925418AF57C09F13A687F /* SettingsPages.swift */,
+				3CB741FF178BB482A030DC05 /* SettingsView.swift */,
+				C5914D387603AE21A27BA8BF /* Store.swift */,
+				9C4E61CE33142DB1DCA92A79 /* Wings.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		D2E9491155C57E2B7E618697 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				43BB83BEE022CC885F2C1837 /* MergeTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		EF716D07B8429446DC21A10A /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				475EE61F89BAB791E6F5D605 /* Info.plist */,
+				1ADAD094E474DBBB447B9B18 /* Widget.entitlements */,
+				151C3B3CD2972426640121BA /* Widget.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		F0DC00581F92AA068B0629DD /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				A83E7F04FFAB519CF83D9D3A /* Cloud.swift */,
+				73DA74B62FE7492C1BF51E0C /* GuardSettings.swift */,
+				9B6D859420CAD30DFD043548 /* Merge.swift */,
+				7ED80169E38D5FDF901F7552 /* Pictures.swift */,
+				F850BAC21990F3A437942E03 /* Theme.swift */,
+				E0601B0537772AB8FDD4961A /* Today.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1493C842A62DC6300F708E94 /* NailGuard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 901124116B67178BF788C4DB /* Build configuration list for PBXNativeTarget "NailGuard" */;
+			buildPhases = (
+				8409BCE87E606B0F34C1AF6F /* Sources */,
+				AF1D3F117DBF8009DE3F8577 /* Resources */,
+				73383AA92E09A7B87792BDA4 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				58A068BE89DACA81CD8F43C2 /* PBXTargetDependency */,
+			);
+			name = NailGuard;
+			packageProductDependencies = (
+			);
+			productName = NailGuard;
+			productReference = 10C46B3FCBE60853EBF90FDF /* NailGuard.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5154F2E3551A950A98E19FEF /* NailGuardWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C05C85DCBD75A36E3CDD17C4 /* Build configuration list for PBXNativeTarget "NailGuardWidget" */;
+			buildPhases = (
+				90DBA946B7BF6124388D5BB5 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NailGuardWidget;
+			packageProductDependencies = (
+			);
+			productName = NailGuardWidget;
+			productReference = F5D1D2FA7BDD9FEB4B652B13 /* NailGuardWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		DD806D0544F4359A810F96EA /* NailGuardTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B70D0AF2BED533EEF5F5CF2A /* Build configuration list for PBXNativeTarget "NailGuardTests" */;
+			buildPhases = (
+				3FD4D28413EC9A925A99723C /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NailGuardTests;
+			packageProductDependencies = (
+			);
+			productName = NailGuardTests;
+			productReference = EEA866AA8EE82FED196E2B91 /* NailGuardTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BDEEC17E2345CBD2E8BAA00D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1493C842A62DC6300F708E94 = {
+						DevelopmentTeam = QAM2ST2PHQ;
+						ProvisioningStyle = Automatic;
+					};
+					5154F2E3551A950A98E19FEF = {
+						DevelopmentTeam = QAM2ST2PHQ;
+						ProvisioningStyle = Automatic;
+					};
+					DD806D0544F4359A810F96EA = {
+						DevelopmentTeam = QAM2ST2PHQ;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = C8E9CC373DE1DD2EE146B74F /* Build configuration list for PBXProject "NailGuard" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 332DE662A668B83AA4B89155;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2BCE0A07B7FD195A47700842 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1493C842A62DC6300F708E94 /* NailGuard */,
+				5154F2E3551A950A98E19FEF /* NailGuardWidget */,
+				DD806D0544F4359A810F96EA /* NailGuardTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AF1D3F117DBF8009DE3F8577 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				71101C6753E6562590401964 /* Assets.xcassets in Resources */,
+				8F969F853A8136F47ABB0E32 /* Icons in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3FD4D28413EC9A925A99723C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1333BB8AE2C7A4F37EC7F3E3 /* Cloud.swift in Sources */,
+				C90CB066AFEC4ED877105E92 /* GuardSettings.swift in Sources */,
+				FFB94664C1BC427D5DAFE33B /* Merge.swift in Sources */,
+				72C32AD6B7D622058A504544 /* MergeTests.swift in Sources */,
+				B5061727022D5BD9253419AB /* Pictures.swift in Sources */,
+				A0E5FB60F7B70A4E55402048 /* Theme.swift in Sources */,
+				AE72AE4594DE3FF644ACDAFF /* Today.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8409BCE87E606B0F34C1AF6F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F75C94B26F0F46CDB3C01135 /* App.swift in Sources */,
+				AC4576774F54FF01096196A2 /* Cloud.swift in Sources */,
+				ACD8046E1B4397785D342649 /* Connect.swift in Sources */,
+				ED5B0FD8AFC89A93CC0C9710 /* Cue.swift in Sources */,
+				BD4F25139814E67D232339CF /* Drawings.swift in Sources */,
+				4C9FCDBFEC685B3089C0C2EB /* Guard.swift in Sources */,
+				1C1ECD0A894AC3209143689D /* GuardSettings.swift in Sources */,
+				61E73EC9B944F7D9EA697FA5 /* Mark.swift in Sources */,
+				03A611C9133FB9F3A633CA93 /* Merge.swift in Sources */,
+				9BDDB6C32DEA8781284A17EA /* Morning.swift in Sources */,
+				292AA328B94410DD4245C824 /* PhoneSync.swift in Sources */,
+				8DC40E53ADF028C31DB07056 /* Pictures.swift in Sources */,
+				E05196498BAD9AF8379629A0 /* SettingsPages.swift in Sources */,
+				544EFB48685F48BB7047FD8C /* SettingsView.swift in Sources */,
+				ECA6CEAD2925005B72CB6F61 /* Store.swift in Sources */,
+				75AF6FF94C697E5B28F30F6A /* Theme.swift in Sources */,
+				13DA1353F6089D41A8C9C7D2 /* Today.swift in Sources */,
+				A4519C1B72D4B561109F703F /* Wings.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		90DBA946B7BF6124388D5BB5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				72460E83B5EE9147892210E1 /* Cloud.swift in Sources */,
+				31F766C5C99AC4CC2BEC6D53 /* GuardSettings.swift in Sources */,
+				BD53432B0A90E8A4E9C83F09 /* Merge.swift in Sources */,
+				5646CD4F67C1FF3294101A63 /* Pictures.swift in Sources */,
+				95333553AC24AF27E749314B /* Theme.swift in Sources */,
+				6687F58389296A8DD438F8DE /* Today.swift in Sources */,
+				52C12D7F7D5314F3AD240171 /* Widget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		58A068BE89DACA81CD8F43C2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5154F2E3551A950A98E19FEF /* NailGuardWidget */;
+			targetProxy = 9B1BFB6BF36A95B5A4775678 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0443B5C9E2E9AD4958C55686 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = QAM2ST2PHQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nailguard.mac.tests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		23D5800D0B279BC5B0DDB12E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = QAM2ST2PHQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nailguard.mac.tests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5024FAC85B7C4F0FF6F7478E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		59A58DD9F47AEA5B23DA2786 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = QAM2ST2PHQ;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nailguard.mac;
+				PRODUCT_MODULE_NAME = NailGuard;
+				PRODUCT_NAME = Mitto;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		64CEFB37DF54353CB44B36A0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		75E052196F9DFE84F4D6BB3F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = QAM2ST2PHQ;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nailguard.mac;
+				PRODUCT_MODULE_NAME = NailGuard;
+				PRODUCT_NAME = Mitto;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		785A325B2CA63E3B8E0214D7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/Widget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = QAM2ST2PHQ;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nailguard.mac.widget;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BF6506E8F2F9BE08D7AF4683 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/Widget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = QAM2ST2PHQ;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.nailguard.mac.widget;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		901124116B67178BF788C4DB /* Build configuration list for PBXNativeTarget "NailGuard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				75E052196F9DFE84F4D6BB3F /* Debug */,
+				59A58DD9F47AEA5B23DA2786 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B70D0AF2BED533EEF5F5CF2A /* Build configuration list for PBXNativeTarget "NailGuardTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0443B5C9E2E9AD4958C55686 /* Debug */,
+				23D5800D0B279BC5B0DDB12E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C05C85DCBD75A36E3CDD17C4 /* Build configuration list for PBXNativeTarget "NailGuardWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BF6506E8F2F9BE08D7AF4683 /* Debug */,
+				785A325B2CA63E3B8E0214D7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C8E9CC373DE1DD2EE146B74F /* Build configuration list for PBXProject "NailGuard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5024FAC85B7C4F0FF6F7478E /* Debug */,
+				64CEFB37DF54353CB44B36A0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BDEEC17E2345CBD2E8BAA00D /* Project object */;
+}

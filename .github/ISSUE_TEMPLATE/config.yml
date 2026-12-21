@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask by email
+    url: mailto:info@heymitto.com
+    about: For anything private, or if you'd rather not post in public.
+  - name: Report a security problem
+    url: https://github.com/heymitto/mitto/security/advisories/new
+    about: Privately, please. See SECURITY.md.
