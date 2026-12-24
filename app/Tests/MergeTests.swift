@@ -21,4 +21,18 @@ final class MergeTests: XCTestCase {
         XCTAssertEqual(out.habits["nose"], true)
         XCTAssertEqual(out.mix, "cue")
     }
+
+    /// Audit 12-23: a file edited by hand, or an older phone, can hold anything.
+    func testNumbersFromAFileStayInsideTheSliders() {
+        var s = GuardSettings()
+        s.dim = 5; s.glow = 400; s.fitW = -9000; s.fitH = .infinity
+        XCTAssertEqual([s.safeDim, s.safeGlow, s.safeFitW, s.safeFitH], [0.7, 1.8, -10, 10])
+    }
+
+    /// Audit 12-23: nothing set for the login session reaches the process that holds the camera.
+    func testTheGuardStartsWithAShortFixedEnvironment() {
+        let e = cleanEnvironment(["HOME": "/Users/a", "PYTHONPATH": "/tmp/x", "DYLD_INSERT_LIBRARIES": "/tmp/y.dylib",
+                                  "ZDOTDIR": "/tmp/z", "PATH": "/tmp/bin:/usr/bin", "LANG": "en_US.UTF-8"])
+        XCTAssertEqual(e, ["HOME": "/Users/a", "LANG": "en_US.UTF-8", "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"])
+    }
 }

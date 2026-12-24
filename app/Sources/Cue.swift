@@ -63,8 +63,8 @@ final class CueController {
         self.screen = screen
         if screen.safeAreaInsets.top > 0, let l = screen.auxiliaryTopLeftArea, let r = screen.auxiliaryTopRightArea {
             let fit = Store.shared.settings  // Settings › Notch fit: points added to the measured notch (Vorssaint's idea)
-            model.notch = CGSize(width: screen.frame.width - l.width - r.width + (fit.fitW ?? 0),
-                                 height: screen.safeAreaInsets.top + (fit.fitH ?? 0))
+            model.notch = CGSize(width: screen.frame.width - l.width - r.width + fit.safeFitW,
+                                 height: screen.safeAreaInsets.top + fit.safeFitH)
         } else {
             model.notch = nil
         }
@@ -341,7 +341,7 @@ struct CueView: View {
     func glow(_ n: CGSize) -> some View {
         let warm = scheme == .dark ? cueColor : Accent.rgb((Accent(rawValue: Store.shared.settings.cueColor ?? "") ?? .orange).cueLight)
         let w = m.cover > n.width ? m.cover - 12 : n.width  // Vorssaint's window = its black + a 6 pt outward curve each side
-        let k = store.settings.glow ?? 1  // Settings › Cue › Glow size
+        let k = store.settings.safeGlow  // Settings › Cue › Glow size
         return UnevenRoundedRectangle(bottomLeadingRadius: 14 * k, bottomTrailingRadius: 14 * k)
             .fill(warm)
             .frame(width: w + 14 * k, height: n.height + 7 * k)

@@ -27,8 +27,10 @@ let folder: String = {
     return f
 }()
 /// What every Python run from this app needs: its data folder and its Python.
+/// Every Python this app starts: -E ignores PYTHON* values, -s your own site folder, -B writes nothing beside the code.
+let pythonFlags = ["-E", "-s", "-B"]
 func guardEnvironment() -> [String: String] {
-    ProcessInfo.processInfo.environment.merging(["NAILGUARD_HOME": folder, "NAILGUARD_PYTHON": python, "PYTHONDONTWRITEBYTECODE": "1"]) { $1 }
+    cleanEnvironment(ProcessInfo.processInfo.environment).merging(["NAILGUARD_HOME": folder, "NAILGUARD_PYTHON": python]) { $1 }
 }
 
 final class Store: ObservableObject {
@@ -169,7 +171,7 @@ final class Store: ObservableObject {
 
     func isOn(_ h: Habit) -> Bool { settings.habits[h.rawValue] ?? true }
     var gray: Bool { settings.gray ?? true }
-    var dim: Double { settings.dim ?? 0.3 }
+    var dim: Double { settings.safeDim }
     var screenCue: Bool { settings.cue == "screen" }
     var wait: Double { settings.wait ?? cueWait }
     func mix(_ h: Habit) -> String { settings.per?[h.rawValue]?.mix ?? settings.mix }

@@ -81,6 +81,7 @@ precondition(!good.contains(key))                                               
 precondition(v(signedMessage("closed", ms: ms, key: "another key")) != .ok(state: "closed", ms: Double(ms)))
 precondition(v("open|\\(ms)|\\(key)") != .ok(state: "open", ms: Double(ms)))      // yesterday's format: the key itself
 precondition(v(good, key: nil) != .ok(state: "open", ms: Double(ms)))             // no key on this Mac yet
+precondition(v(signedMessage("open", ms: ms, key: ""), key: "") != .ok(state: "open", ms: Double(ms)))  // an emptied key file
 precondition(v(good, after: Double(ms)) != .ok(state: "open", ms: Double(ms)))    // the same message again
 precondition(v(signedMessage("open", ms: ms - 61_000, key: key)) != .ok(state: "open", ms: Double(ms - 61_000)))
 precondition(v(signedMessage("open", ms: ms + 61_000, key: key)) != .ok(state: "open", ms: Double(ms + 61_000)))

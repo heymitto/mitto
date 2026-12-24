@@ -33,6 +33,22 @@ struct GuardSettings: Codable, Equatable {
     var glow: Double? = nil  // the glow's size, 0.5...1.8 (Or 12-20 "how big, small"); nil = 1
 }
 
+/// What the guard and its helpers start with: a short fixed list, never the app's whole environment (audit 12-23:
+/// a PYTHONPATH or DYLD_ value set for the login session would load other code into the process that holds the
+/// camera). Tools are found in the system folders only.
+func cleanEnvironment(_ env: [String: String]) -> [String: String] {
+    let keep: Set = ["HOME", "USER", "LOGNAME", "TMPDIR", "LANG", "LC_ALL", "LC_CTYPE", "SHELL", "__CF_USER_TEXT_ENCODING"]
+    return env.filter { keep.contains($0.key) }.merging(["PATH": "/usr/bin:/bin:/usr/sbin:/sbin"]) { $1 }
+}
+
+extension GuardSettings {
+    /// The sliders' own limits, kept when the number came from a file or the phone (dim 1 would black the screen out).
+    var safeDim: Double { min(0.7, max(0, dim ?? 0.3)) }
+    var safeGlow: Double { min(1.8, max(0.5, glow ?? 1)) }
+    var safeFitW: Double { min(10, max(-10, fitW ?? 0)) }
+    var safeFitH: Double { min(10, max(-10, fitH ?? 0)) }
+}
+
 /// One habit page's own values. Steps and defaults are the guard's (STEPS in nail_guard.py; run.sh for hands off).
 struct PerHabit: Codable, Equatable {
     var mix: String?, wait: Double?, once: Bool?

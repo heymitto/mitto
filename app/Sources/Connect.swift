@@ -65,7 +65,7 @@ final class Connect: ObservableObject {
                 p.executableURL = URL(fileURLWithPath: python)
                 p.currentDirectoryURL = URL(fileURLWithPath: codeFolder)
                 p.environment = guardEnvironment()
-                p.arguments = ["iphone.py", "make", state, out] + apps.map { "\($0.id)=\($0.name)" }
+                p.arguments = pythonFlags + ["iphone.py", "make", state, out] + apps.map { "\($0.id)=\($0.name)" }
                 let err = Pipe()
                 p.standardError = err
                 do { try p.run() } catch {
@@ -116,7 +116,7 @@ final class Connect: ObservableObject {
         p.executableURL = URL(fileURLWithPath: python)
         p.currentDirectoryURL = URL(fileURLWithPath: codeFolder)
         p.environment = guardEnvironment()
-        p.arguments = ["-u", "ble_pair.py"]
+        p.arguments = pythonFlags + ["-u", "ble_pair.py"]
         let out = Pipe()
         p.standardOutput = out
         p.standardError = out
@@ -144,7 +144,7 @@ final class Connect: ObservableObject {
         p.executableURL = URL(fileURLWithPath: python)
         p.currentDirectoryURL = URL(fileURLWithPath: codeFolder)
         p.environment = guardEnvironment()
-        p.arguments = ["iphone.py", "home"]
+        p.arguments = pythonFlags + ["iphone.py", "home"]
         p.terminationHandler = { [weak self] p in
             DispatchQueue.main.async {
                 self?.homeLine = p.terminationStatus == 0 && FileManager.default.fileExists(atPath: folder + "home_networks.json")

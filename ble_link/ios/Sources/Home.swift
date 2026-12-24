@@ -604,7 +604,7 @@ struct CuePage: View {
         Form {
             Section {  // Or 12-20: see the cue as it will look, not guess
                 CuePicture(style: settings.s.cue, color: Accent(rawValue: settings.s.cueColor ?? "") ?? .orange,
-                           grayWhen: grayWhen.wrappedValue, gray: settings.s.gray ?? true, dim: settings.s.dim ?? 0.3, glow: settings.s.glow ?? 1)
+                           grayWhen: grayWhen.wrappedValue, gray: settings.s.gray ?? true, dim: settings.s.safeDim, glow: settings.s.safeGlow)
                     .listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
             }
             Section {  // one box, the Mac's order (Or 12-20: three boxes of one row each were the spacing that was off)
@@ -615,7 +615,7 @@ struct CuePage: View {
                     } label: { iconLabel("capsule", "Style") }
                     if settings.s.cue == "glow" {  // Or 12-20: the glow's size, as on the Mac
                         stacked("light.max", "Glow size") {
-                            Slider(value: Binding(get: { settings.s.glow ?? 1 },
+                            Slider(value: Binding(get: { settings.s.safeGlow },
                                                   set: { settings.s.glow = abs($0 - 1) < 0.05 ? nil : ($0 * 10).rounded() / 10 }), in: 0.5...1.8) {
                                 Text("Glow size")
                             } minimumValueLabel: { Text("Smaller").font(.caption) } maximumValueLabel: { Text("Bigger").font(.caption) }
@@ -629,7 +629,7 @@ struct CuePage: View {
                 } label: { iconLabel("circle.lefthalf.filled", "Gray and dim the screen") }
                 if grayWhen.wrappedValue != "never" {
                     Toggle(isOn: Binding(get: { settings.s.gray ?? true }, set: { settings.s.gray = $0 })) { iconLabel("drop.halffull", "Gray") }
-                    let dim = settings.s.dim ?? 0.3
+                    let dim = settings.s.safeDim
                     stacked("sun.min", "Dim") {
                         HStack {
                             Slider(value: Binding(get: { dim }, set: { settings.s.dim = ($0 * 20).rounded() / 20 }), in: 0...0.7)

@@ -711,13 +711,14 @@ def main():
                     if args.show:
                         cv2.destroyAllWindows()
                 if reason != off_reason:
-                    print(f"Camera off {datetime.now():%H:%M}: {reason}.", flush=True)
+                    # the log never names an app (PRIVACY.md); the menu does, from the "@ui" line, which is not logged
+                    print(f"Camera off {datetime.now():%H:%M}: {'an app you chose is open' if auto_paused() == reason else reason}.", flush=True)
                     ui("state", "off", reason)
                     off_reason = reason
                 for flag in FLAGS:  # nothing was watched: a mark now would hold nothing
                     if (DATA / flag).exists():
                         (DATA / flag).unlink()
-                        print(f"Mark not saved {datetime.now():%H:%M:%S}: the camera is off ({reason}).", flush=True)
+                        print(f"Mark not saved {datetime.now():%H:%M:%S}: the camera is off.", flush=True)
                 time.sleep(0.5)
                 continue
             if off_reason:

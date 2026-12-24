@@ -191,6 +191,32 @@ def test_a_habits_next_sound_stops_its_last_one_and_each_plays_at_most_3_s(monke
     assert started[0].args[:3] == ["afplay", "-t", "3"]
 
 
+def test_a_web_page_cannot_reach_the_iphone_link_or_read_its_key(tmp_path, monkeypatch):
+    """Audit 12-23: a page in a browser on this Mac reaches 127.0.0.1:8765, the address the link trusts most."""
+    import urllib.error, urllib.request
+    import iphone
+    from iphone import PhoneLink, from_a_web_page
+    monkeypatch.setattr(iphone, "KEY_FILE", tmp_path / "ble_key")
+    ours = [{"Host": "nailguard.local:8765"}, {"Host": "127.0.0.1:8765"}, {"Host": "192.168.1.20:8765"},
+            {"Host": "localhost:8765"}, {"Host": "Someones-Mac.local"}, {"Host": "[::1]:8765"}, {}]
+    assert not any(from_a_web_page(h) for h in ours)
+    pages = [{"Host": "127.0.0.1:8765", "Sec-Fetch-Site": "cross-site"}, {"Host": "127.0.0.1:8765", "Origin": "https://evil.example"},
+             {"Host": "127.0.0.1:8765", "Referer": "https://evil.example/"}, {"Host": "evil.example:8765"},
+             {"Host": "nailguard.local.evil.example:8765"}, {"Host": "localhost.evil.example"}]
+    assert all(from_a_web_page(h) for h in pages)
+    link = PhoneLink()
+    server = link.serve(port=0)  # the real listener, on a free port
+    try:
+        url = f"http://127.0.0.1:{server.server_address[1]}/phone?state=open"
+        with pytest.raises(urllib.error.HTTPError) as refused:
+            urllib.request.urlopen(urllib.request.Request(url, headers={"Sec-Fetch-Site": "cross-site"}), timeout=5)
+        assert refused.value.code == 403 and not link.open_now()
+        assert urllib.request.urlopen(url, timeout=5).read() == b"ok\n" and link.open_now()
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
 def test_iphone_link_counts_open_until_closed_or_20_min_and_refuses_outside_the_home_network():
     from iphone import STALE, PhoneLink
     now = [1000.0]
@@ -756,6 +782,9 @@ def test_a_home_wifi_sender_gets_the_bluetooth_key_and_strangers_do_not(tmp_path
     monkeypatch.setattr(iphone, "KEY_FILE", tmp_path / "ble_key")
     key = iphone.ble_key()
     assert len(key) == 32 and iphone.ble_key() == key and oct((tmp_path / "ble_key").stat().st_mode)[-3:] == "600"
+    (tmp_path / "ble_key").write_text("")  # emptied: a new key, never an empty one that anyone could sign with
+    assert len(iphone.ble_key()) == 32 and oct((tmp_path / "ble_key").stat().st_mode)[-3:] == "600"
+    key = iphone.ble_key()
     link = iphone.PhoneLink()
     server = link.serve(port=0)
     port = server.server_address[1]

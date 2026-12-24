@@ -44,7 +44,7 @@ final class GuardRunner {
         let pipe = Pipe()
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/bin/zsh")
-        p.arguments = [runScript]
+        p.arguments = ["-f", runScript]  // -f: no shell startup files (run.sh says why)
         p.environment = guardEnvironment()
         p.standardOutput = pipe
         p.standardError = pipe

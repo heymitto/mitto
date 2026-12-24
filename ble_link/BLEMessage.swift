@@ -15,14 +15,14 @@ func signedMessage(_ state: String, ms: Int, key: String) -> String {
 
 enum Verdict: Equatable { case ok(state: String, ms: Double), drop(String) }
 
-/// The state, or why the message is dropped. `after`: the newest time already taken, so a recorded message
+/// The state, or why the message is dropped. A key shorter than the guard makes (an emptied file) is no key. `after`: the newest time already taken, so a recorded message
 /// sent again is dropped; more than 60 s off this Mac's clock, either way, is dropped too.
 func check(_ text: String, key: String?, now: Double, after: Double) -> Verdict {
     let parts = text.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
     guard parts.count == 3, parts[0] == "open" || parts[0] == "closed", let ms = Double(parts[1]) else {
         return .drop("ignored a bad message")
     }
-    guard let key, same(parts[2], signature("\(parts[0])|\(parts[1])", key: key)) else {
+    guard let key, key.count >= 32, same(parts[2], signature("\(parts[0])|\(parts[1])", key: key)) else {
         return .drop("ignored a message without a good signature")
     }
     guard abs(now - ms / 1000) <= 60, ms > after else { return .drop("dropped an old, repeated or future-dated \(parts[0])") }

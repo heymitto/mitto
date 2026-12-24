@@ -52,12 +52,37 @@ def ble_key(path=None):
     answer to a message it sent over the home Wi-Fi, so a device that was never on your home network has no key."""
     path = path or KEY_FILE
     try:
-        return path.read_text().strip()
+        key = path.read_text().strip()
+        if len(key) >= 32:
+            return key
+        path.unlink()  # emptied or cut short (a full disk, a hand edit): an empty key would sign for anyone
     except FileNotFoundError:
-        key = secrets.token_hex(16)
-        path.write_text(key + "\n")
-        path.chmod(0o600)
-        return key
+        pass
+    key = secrets.token_hex(16)
+    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as f:  # private from its first byte
+        f.write(key + "\n")
+    return key
+
+
+def from_a_web_page(headers):
+    """True for a request a web page made, not the iPhone app, the shortcut or this Mac's Bluetooth helper
+    (audit 12-23). Any page open in a browser on this Mac can reach 127.0.0.1:8765, which the link trusts most:
+    it could fake "locked" (the phone sound stops) or "open" (it starts). A site whose name is re-pointed at this
+    Mac could also read the key in the answer. Browsers mark such requests (Origin, Referer, Sec-Fetch-*), and a
+    re-pointed site sends its own name as Host; ours send a number, localhost or a .local name.
+    shortcut: Safari before 16.4 (2023) sends no Sec-Fetch-*, so a page there that also hides its Referer still gets
+    through to "open"/"locked" (never to the key: Host stops that). Upgrade: a key on every request."""
+    if any(headers.get(h) for h in ("Origin", "Referer", "Sec-Fetch-Site", "Sec-Fetch-Mode", "Sec-Fetch-Dest")):
+        return True
+    host = (headers.get("Host") or "").strip().lower()
+    if not host:
+        return False  # browsers always send Host
+    name = host[1:host.index("]")] if host.startswith("[") and "]" in host else host.rsplit(":", 1)[0]
+    try:
+        ipaddress.ip_address(name)
+        return False
+    except ValueError:
+        return not (name == "localhost" or name.endswith(".local"))
 
 
 def answer(code, client, key, sounded=False):
@@ -182,7 +207,10 @@ class PhoneLink:
         class Handler(BaseHTTPRequestHandler):
             def do_GET(self):
                 url = urlparse(self.path)
-                code = link.handle(url.query, self.client_address[0]) if url.path == "/phone" else 404
+                if from_a_web_page(self.headers):
+                    code = 403
+                else:
+                    code = link.handle(url.query, self.client_address[0]) if url.path == "/phone" else 404
                 sounded = code == 200 and parse_qs(url.query).get("state") == ["closed"] and link.sounded
                 if sounded:
                     link.sounded = False

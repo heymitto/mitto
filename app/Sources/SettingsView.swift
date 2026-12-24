@@ -350,7 +350,7 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 0) {
             header("Cue")
             CuePicture(style: store.settings.cue, color: Accent(rawValue: store.settings.cueColor ?? "") ?? .orange,
-                       grayWhen: grayWhen.wrappedValue, gray: store.gray, dim: store.dim, glow: store.settings.glow ?? 1)  // Or 12-20: see it, not guess
+                       grayWhen: grayWhen.wrappedValue, gray: store.gray, dim: store.dim, glow: store.settings.safeGlow)  // Or 12-20: see it, not guess
                 .padding(.bottom, 18)
             Card(look: look) {
                 if store.screenCue {
@@ -374,7 +374,7 @@ struct SettingsView: View {
                         Divided()
                         row("light.max", "Glow size") {
                             Text("Smaller").font(.system(size: 11)).foregroundStyle(look.grey)
-                            Slider(value: Binding(get: { store.settings.glow ?? 1 },
+                            Slider(value: Binding(get: { store.settings.safeGlow },
                                                   set: { store.settings.glow = abs($0 - 1) < 0.05 ? nil : ($0 * 10).rounded() / 10; CueController.shared.peek() }),
                                    in: 0.5...1.8)
                                 .frame(width: 140).labelsHidden().accessibilityLabel("Glow size")
