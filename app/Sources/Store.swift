@@ -170,9 +170,9 @@ final class Store: ObservableObject {
     }
 
     func isOn(_ h: Habit) -> Bool { settings.habits[h.rawValue] ?? true }
-    var gray: Bool { settings.gray ?? true }
+    var gray: Bool { true }  // Or 12-21 "whats the point of gray toggle?": gray and dim always go together
     var dim: Double { settings.safeDim }
-    var screenCue: Bool { settings.cue == "screen" }
+    var screenCue: Bool { settings.parts == ["gray"] }  // gray and dim alone: it grows from the start
     var wait: Double { settings.wait ?? cueWait }
     func mix(_ h: Habit) -> String { settings.per?[h.rawValue]?.mix ?? settings.mix }
     func wait(_ h: Habit) -> Double { settings.per?[h.rawValue]?.wait ?? (h == .phone ? phoneWait : wait) }

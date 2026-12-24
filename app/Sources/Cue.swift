@@ -4,7 +4,7 @@
 import SwiftUI
 
 /// Settings › Cue › Color (Or 12-20); orange (#ff9f0a) by default.
-var cueColor: Color { Accent.rgb((Accent(rawValue: Store.shared.settings.cueColor ?? "") ?? .orange).cue) }
+var cueColor: Color { CueColor.color(Store.shared.settings.cueColor) }
 /// Seconds from the cue to the first sound: the guard's CUE_WAIT, and Rules.PHONE_WAIT for the phone (it beeps
 /// at once, Or 12-11). The line fills over this time; test_contracts.py keeps both sides equal.
 let cueWait = 3.0, phoneWait = 0.0
@@ -16,6 +16,7 @@ final class CueModel: ObservableObject {
     @Published var showContent = false  // icon, name, line: in after the shape, out before it
     @Published var sounding = false
     @Published var since = Date()
+    @Published var wait: Double = 3  // seconds from the cue to the sound: the line fills over it
     @Published var faded = false  // Or 12-13: hand gone -> pill and line fade together, the line still moving
     @Published var notch: CGSize?  // nil: this screen has no notch
     @Published var cover: CGFloat = 0  // width of another app's black shape over the notch (Vorssaint), 0 = none
@@ -43,6 +44,17 @@ final class CueController {
         p.contentView = NSHostingView(rootView: CueView(m: model))
         return p
     }()
+    private lazy var edgePanel: CuePanel = {  // the screen-edge glow: a clear panel over the whole screen
+        let p = CuePanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        p.isOpaque = false
+        p.backgroundColor = .clear
+        p.hasShadow = false
+        p.ignoresMouseEvents = true
+        p.level = .screenSaver
+        p.collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary, .ignoresCycle]
+        p.contentView = NSHostingView(rootView: EdgeGlow(m: model))
+        return p
+    }()
     private var soundEnd: DispatchWorkItem?
     private var shown: [Habit: Date] = [:]  // habits whose cue is open now, with their start
     private var run = 0  // raised by every on(): Try it's timers act only while theirs is the latest
@@ -58,7 +70,7 @@ final class CueController {
     }
 
     /// Puts the panel at the top centre of the chosen screen and measures its notch.
-    private func place() {
+    private func place(measureCover: Bool = true) {
         guard let screen = Self.chosenScreen() else { return }
         self.screen = screen
         if screen.safeAreaInsets.top > 0, let l = screen.auxiliaryTopLeftArea, let r = screen.auxiliaryTopRightArea {
@@ -69,21 +81,27 @@ final class CueController {
             model.notch = nil
         }
         model.reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
-        if let n = model.notch, Store.shared.settings.cue == "glow" { model.cover = Self.cover(screen, notch: n) }
+        // Or 12-21: another app's black over the notch, so the glow goes around it
+        if measureCover, let n = model.notch, !Set(Store.shared.settings.parts).isDisjoint(with: ["glow", "edges"]) { model.cover = Self.cover(screen, notch: n) }
         let s = CueController.size
         let frame = NSRect(x: screen.frame.midX - s.width / 2, y: screen.frame.maxY - s.height, width: s.width, height: s.height)
         if panel.frame != frame { panel.setFrame(frame, display: false) }
         if !panel.isVisible { panel.orderFrontRegardless() }
+        if Store.shared.settings.parts.contains("edges") {  // Or 12-21: the whole screen's edge glows
+            if edgePanel.frame != screen.frame { edgePanel.setFrame(screen.frame, display: false) }
+            if !edgePanel.isVisible { edgePanel.orderFrontRegardless() }
+        } else if edgePanel.isVisible { edgePanel.orderOut(nil) }
     }
 
-    func on(_ h: Habit) {
+    func on(_ h: Habit, wait: Double? = nil) {
         run += 1
+        model.wait = wait ?? soundAfter(h)
         place()
         shown[h] = Date()
         show(h, since: shown[h]!)
         withAnimation(.easeOut(duration: 0.24)) { model.open = true }
         withAnimation(.easeOut(duration: 0.15).delay(0.12)) { model.showContent = true }
-        if Store.shared.screenCue { grayLater(seconds: max(soundAfter(h) - 1, 1.2)) }  // full by the sound
+        if Store.shared.screenCue { grayLater(seconds: max(model.wait - 1, 1.2)) }  // full by the sound
     }
 
     /// Gray starts only once the hand has stayed 1 s, so a quick touch never flashes the screen (Or 12-15).
@@ -110,6 +128,7 @@ final class CueController {
         shown[h] = nil
         guard model.habit == h, model.open else { return }
         if let (next, since) = shown.max(by: { $0.value < $1.value }) {
+            model.wait = soundAfter(next)
             withAnimation(.easeOut(duration: 0.15)) { show(next, since: since) }
             return
         }
@@ -144,36 +163,42 @@ final class CueController {
     func sound(_ h: Habit) {
         guard model.open, model.habit == h else { return }
         model.sounding = true
-        if Store.shared.settings.alsoScreen == true { Gray.shared.set(true) }  // pill or glow + gray and dim from the sound (Or 12-15)
+        if Store.shared.settings.parts.contains("gray") && !Store.shared.screenCue { Gray.shared.set(true) }  // another part + gray and dim: from the sound (Or 12-15)
         soundEnd?.cancel()
         let w = DispatchWorkItem { [weak self] in self?.model.sounding = false }
         soundEnd = w
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.85, execute: w)
     }
 
-    /// Settings › Notch fit: the cue stays open while a slider moves, then closes; no sound, no gray.
+    /// Settings › a slider or colour: the cue shows while it moves, then closes; no sound, no gray. Already open
+    /// (a demo or the last tick), it only redraws: reading the other apps' windows on every tick made sliders stutter (Or 12-21).
+    private var peekEnd: DispatchWorkItem?
     func peek() {
-        on(.fingers)
-        shown[.fingers] = nil
+        if model.open && shown.isEmpty { place(measureCover: false) } else { on(.fingers); shown[.fingers] = nil }
+        peekEnd?.cancel()
         let r = run
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-            guard self.run == r, self.shown.isEmpty else { return }
+        let w = DispatchWorkItem { [weak self] in
+            guard let self, self.run == r, self.shown.isEmpty else { return }
             self.close()
         }
+        peekEnd = w
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2, execute: w)
     }
 
     /// Settings › Sound & cue › Try it: one whole cycle with the sound.
     /// A second press, or a real cue, starts a new run and cancels this one's timers. "Cue only": no sound.
     func tryIt(_ h: Habit, sound path: String) {
-        on(h)
+        // Or 12-21: "waits too long, ends too fast", then "too long": sounds after 1 s, closes 1.5 s later
+        let wait = 1.0
+        on(h, wait: wait)
         shown[h] = nil  // a demo: a real cue's off must not wait for it
         let r = run
-        DispatchQueue.main.asyncAfter(deadline: .now() + soundAfter(h)) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + wait) {
             guard self.run == r else { return }
             if Store.shared.mix(h) != "cue" { Store.play(path) }
             self.sound(h)
         }
-        DispatchQueue.main.asyncAfter(deadline: .now() + soundAfter(h) + 1.8) {  // long enough to see the grey reach full (1.2 s)
+        DispatchQueue.main.asyncAfter(deadline: .now() + wait + 1.5) {
             guard self.run == r, self.shown.isEmpty, self.model.habit == h else { return }
             self.close()
         }
@@ -264,6 +289,16 @@ final class Gray {
         }
     }
 
+    /// Settings › How dark: the screen grays and dims at the slider's value while it moves, then comes back (Or 12-21).
+    private var previewEnd: DispatchWorkItem?
+    func preview() {
+        if on { fade(gray: true, dim: Store.shared.dim, seconds: 0.15) } else { set(true, seconds: 0.25) }
+        previewEnd?.cancel()
+        let w = DispatchWorkItem { [weak self] in self?.set(false) }
+        previewEnd = w
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2, execute: w)
+    }
+
     private func fade(gray: Bool, dim: Double, seconds: Double) {
         let amount = gray ? 0.0 : 1.0
         for d in dims {
@@ -296,10 +331,11 @@ struct CueView: View {
 
     var body: some View {
         Group {
-            if store.settings.cue == "screen" {
-                Color.clear  // the screen itself is the cue (Gray)
+            let parts = store.settings.parts
+            if !parts.contains("pill") && !parts.contains("glow") {
+                Color.clear  // the screen's edge or gray and dim is the cue (EdgeGlow, Gray)
             } else if let n = m.notch {
-                if store.settings.cue == "glow" { glow(n) } else { notchPill(n) }
+                if parts.contains("glow") { glow(n) } else { notchPill(n) }
             } else {
                 edgePill
             }
@@ -339,8 +375,8 @@ struct CueView: View {
 
     // Warm light around the notch; brighter while the sound plays. The notch itself has no pixels.
     func glow(_ n: CGSize) -> some View {
-        let warm = scheme == .dark ? cueColor : Accent.rgb((Accent(rawValue: Store.shared.settings.cueColor ?? "") ?? .orange).cueLight)
-        let w = m.cover > n.width ? m.cover - 12 : n.width  // Vorssaint's window = its black + a 6 pt outward curve each side
+        let warm = CueColor.color(Store.shared.settings.cueColor, light: scheme != .dark)
+        let w = m.cover > n.width ? m.cover - 12 + store.settings.safeFitW : n.width  // Vorssaint's window = its black + a 6 pt outward curve each side
         let k = store.settings.safeGlow  // Settings › Cue › Glow size
         return UnevenRoundedRectangle(bottomLeadingRadius: 14 * k, bottomTrailingRadius: 14 * k)
             .fill(warm)
@@ -372,7 +408,7 @@ struct CueView: View {
                 .frame(width: width - 14, height: 18, alignment: .trailing)
                 .offset(y: top)
             TimelineView(.animation(minimumInterval: 1 / 60, paused: !m.open)) { _ in
-                let wait = soundAfter(m.habit)  // Date(), not ctx.date: ctx.date is far off before the first tick
+                let wait = m.wait  // Date(), not ctx.date: ctx.date is far off before the first tick
                 let p = wait <= 0 ? 1 : min(1, max(0, Date().timeIntervalSince(m.since) / wait))
                 ZStack(alignment: .leading) {
                     Capsule().fill(Color.white.opacity(0.16))
@@ -383,6 +419,36 @@ struct CueView: View {
             .offset(x: barInset, y: barTop)
         }
         .frame(width: width, height: barTop + 2, alignment: .topLeading)
+    }
+}
+
+/// The whole screen's edge glows in the cue colour, brighter while it sounds (Or 12-21); the glow size scales it.
+struct EdgeGlow: View {
+    @ObservedObject var m: CueModel
+    @ObservedObject var store = Store.shared
+
+    var body: some View {
+        let k = store.settings.safeGlow
+        ZStack(alignment: .top) {
+            Rectangle().strokeBorder(cueColor, lineWidth: 14 * k)
+            if let n = m.notch {  // Or 12-21: the top edge goes around the notch, or another app's black over it, never behind it
+                let w = m.cover > n.width ? m.cover - 12 + store.settings.safeFitW : n.width
+                UnevenRoundedRectangle(bottomLeadingRadius: 14 * k, bottomTrailingRadius: 14 * k).fill(cueColor)
+                    .frame(width: w + 14 * k, height: n.height + 7 * k)
+                    .mask {
+                        ZStack(alignment: .top) {
+                            Rectangle()
+                            UnevenRoundedRectangle(bottomLeadingRadius: 8, bottomTrailingRadius: 8)
+                                .frame(width: w, height: n.height).blendMode(.destinationOut)
+                        }
+                        .compositingGroup()
+                    }
+            }
+        }
+        .blur(radius: (m.sounding ? 18 : 14) * k)
+        .opacity(m.open && !m.faded ? (m.sounding ? 0.95 : 0.7) : 0)
+        .animation(.easeOut(duration: 0.15), value: m.sounding)
+        .ignoresSafeArea()
     }
 }
 

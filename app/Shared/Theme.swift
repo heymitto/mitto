@@ -134,6 +134,32 @@ struct Segments<T: Hashable>: View {
 }
 
 /// A colour choice: one dot per colour, the chosen one ticked and ringed (the accent and the notch cue, both apps).
+/// The cue's colour: a swatch's name, or "#RRGGBB" from the colour picker (Or 12-21 "color picker from the rgb"); nil = orange.
+enum CueColor {
+    static func rgb(_ s: String?, light: Bool = false) -> (CGFloat, CGFloat, CGFloat) {
+        if let s, s.hasPrefix("#"), s.count == 7, let v = UInt32(s.dropFirst(), radix: 16) {
+            return (CGFloat(v >> 16 & 255) / 255, CGFloat(v >> 8 & 255) / 255, CGFloat(v & 255) / 255)
+        }
+        let a = Accent(rawValue: s ?? "") ?? .orange
+        return light ? a.cueLight : a.cue
+    }
+    static func color(_ s: String?, light: Bool = false) -> Color { Accent.rgb(rgb(s, light: light)) }
+    /// A picked colour as "#RRGGBB" (sRGB).
+    static func hex(_ c: Color) -> String {
+        #if os(macOS)
+        let n = NSColor(c).usingColorSpace(.sRGB) ?? .orange
+        let (r, g, b) = (n.redComponent, n.greenComponent, n.blueComponent)
+        #else
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        UIColor(c).getRed(&r, green: &g, blue: &b, alpha: &a)
+        #endif
+        let i = { (v: CGFloat) in Int((min(max(v, 0), 1) * 255).rounded()) }
+        return String(format: "#%02X%02X%02X", i(r), i(g), i(b))
+    }
+    /// The swatches by name, for Swatches with the setting's own string.
+    static var swatches: [(String, Color, String)] { Accent.cueSwatches.map { ($0.0.rawValue, $0.1, $0.2) } }
+}
+
 struct Swatches<T: Hashable>: View {
     @Binding var value: T
     let options: [(T, Color, String)]

@@ -42,12 +42,10 @@ extension SettingsView {
                         Text(h.name).font(.system(size: 14, weight: .medium))
                         if on { Circle().fill(SettingsView.green).frame(width: 6, height: 6).accessibilityLabel("watched") }
                         Spacer(minLength: 8)
-                        // Or 12-21: the row's switch is the menu's own (watching); a posture not saved yet opens its save instead
-                        Toggle("", isOn: Binding(get: { on }, set: { v in
-                            if v && h == .posture && !store.postureSaved { withAnimation(.snappy(duration: 0.25)) { openHabit = h }; return }
-                            if v && !store.inMenu(h) { store.setInMenu(h, true) } else { store.set(h, v) }
-                        }))
-                            .toggleStyle(MenuSwitch()).labelsHidden().accessibilityLabel("Watching \(h.name)")
+                        // Or 12-21: "the triggers for menubar inside settings should modify if the user sees this option in menubar"
+                        Toggle("", isOn: Binding(get: { store.inMenu(h) }, set: { store.setInMenu(h, $0) }))
+                            .toggleStyle(MenuSwitch()).labelsHidden().accessibilityLabel("\(h.name) in the menu")
+                            .help("Show \(h.name) in the menu")
                         Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(look.grey)
                             .rotationEffect(.degrees(open ? 90 : 0))
                     }

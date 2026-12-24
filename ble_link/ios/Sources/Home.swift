@@ -454,7 +454,7 @@ struct SettingsTab: View {
     }()
 
     private var cueSummary: String {
-        settings.s.cue == "screen" ? "Gray and dim" : settings.s.cue == "glow" ? "Glow around the notch" : "Pill from the notch"  // audit 13: the Mac's words
+        settings.s.parts.map { ["pill": "Pill", "glow": "Notch glow", "edges": "Screen glow", "gray": "Gray and dim"][$0] ?? $0 }.joined(separator: " + ")  // audit 13: the Mac's words
     }
 
 }
@@ -590,47 +590,47 @@ struct HoursPage: View {
 /// The Mac's Cue page, the same words in the same order (notch fit stays on the Mac: you fit it looking at the screen).
 struct CuePage: View {
     @EnvironmentObject var settings: PhoneSettings
-    /// Never | when it sounds | instead of the pill, in the two keys the Mac reads (cue, alsoScreen).
-    private var grayWhen: Binding<String> {
-        Binding(get: { settings.s.cue == "screen" ? "instead" : settings.s.alsoScreen == true ? "sound" : "never" },
-                set: { v in
-                    var s = settings.s
-                    if v == "instead" { s.cue = "screen" } else if s.cue == "screen" { s.cue = "pill" }
-                    s.alsoScreen = v == "sound"
-                    settings.s = s
-                })
+    /// One cue as a small picture of itself, as on the Mac (Or 12-21); a tap picks it, up to two (GuardSettings.pick).
+    private func tile(_ p: String, _ name: String) -> some View {
+        let parts = settings.s.parts, on = parts.contains(p)
+        return Button { withAnimation(.snappy(duration: 0.2)) { settings.s.pick(p, !on) } } label: {
+            VStack(spacing: 6) {
+                CuePicture(parts: [p], color: settings.s.cueColor,
+                           gray: true, dim: settings.s.safeDim, glow: settings.s.safeGlow)
+                    .frame(width: 300).scaleEffect(0.5).frame(width: 150, height: 52)
+                    .padding(4)
+                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(on ? Color.angel : Color.clear, lineWidth: 2))
+                HStack(spacing: 5) {
+                    Image(systemName: on ? "checkmark.circle.fill" : "circle").foregroundStyle(on ? Color.angel : Color.secondary)
+                    Text(name).font(.subheadline.weight(on ? .semibold : .regular)).foregroundStyle(.primary)
+                }
+            }
+            .frame(maxWidth: .infinity).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(name).accessibilityAddTraits(on ? .isSelected : [])
     }
     var body: some View {
         Form {
-            Section {  // Or 12-20: see the cue as it will look, not guess
-                CuePicture(style: settings.s.cue, color: Accent(rawValue: settings.s.cueColor ?? "") ?? .orange,
-                           grayWhen: grayWhen.wrappedValue, gray: settings.s.gray ?? true, dim: settings.s.safeDim, glow: settings.s.safeGlow)
-                    .listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
+            Section("When it catches you, show") {  // Or 12-21: the Mac's picture tiles, two by two
+                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 14) {
+                    tile("pill", "Pill"); tile("glow", "Notch glow"); tile("edges", "Screen glow"); tile("gray", "Gray and dim")
+                }
+                .padding(.vertical, 6)
             }
-            Section {  // one box, the Mac's order (Or 12-20: three boxes of one row each were the spacing that was off)
-                if settings.s.cue != "screen" {
-                    Picker(selection: $settings.s.cue) {
-                        Text("Pill from the notch").tag("pill")
-                        Text("Glow around the notch").tag("glow")
-                    } label: { iconLabel("capsule", "Style") }
-                    if settings.s.cue == "glow" {  // Or 12-20: the glow's size, as on the Mac
-                        stacked("light.max", "Glow size") {
-                            Slider(value: Binding(get: { settings.s.safeGlow },
-                                                  set: { settings.s.glow = abs($0 - 1) < 0.05 ? nil : ($0 * 10).rounded() / 10 }), in: 0.5...1.8) {
-                                Text("Glow size")
-                            } minimumValueLabel: { Text("Smaller").font(.caption) } maximumValueLabel: { Text("Bigger").font(.caption) }
-                        }
+            Section {
+                let parts = settings.s.parts
+                if parts.contains("glow") || parts.contains("edges") {  // Or 12-20: the glow's size, as on the Mac
+                    stacked("light.max", "Glow size") {
+                        Slider(value: Binding(get: { settings.s.safeGlow },
+                                              set: { settings.s.glow = abs($0 - 1) < 0.05 ? nil : ($0 * 10).rounded() / 10 }), in: 0.5...1.8) {
+                            Text("Glow size")
+                        } minimumValueLabel: { Text("Smaller").font(.caption) } maximumValueLabel: { Text("Bigger").font(.caption) }
                     }
                 }
-                Picker(selection: grayWhen) {
-                    Text("Never").tag("never")
-                    Text("When it sounds").tag("sound")
-                    Text("Instead of the pill").tag("instead")
-                } label: { iconLabel("circle.lefthalf.filled", "Gray and dim the screen") }
-                if grayWhen.wrappedValue != "never" {
-                    Toggle(isOn: Binding(get: { settings.s.gray ?? true }, set: { settings.s.gray = $0 })) { iconLabel("drop.halffull", "Gray") }
+                if parts.contains("gray") {
                     let dim = settings.s.safeDim
-                    stacked("sun.min", "Dim") {
+                    stacked("sun.min", "How dark") {
                         HStack {
                             Slider(value: Binding(get: { dim }, set: { settings.s.dim = ($0 * 20).rounded() / 20 }), in: 0...0.7)
                                 .accessibilityLabel("Dim the screen")
@@ -638,10 +638,15 @@ struct CuePage: View {
                         }
                     }
                 }
-                if settings.s.cue != "screen" {  // Or 12-20: the cue's colour, as on the Mac
+                if parts != ["gray"] {  // Or 12-20: the cue's colour, as on the Mac
                     stacked("paintpalette", "Color") {
-                        Swatches(value: Binding(get: { Accent(rawValue: settings.s.cueColor ?? "") ?? .orange },
-                                                set: { settings.s.cueColor = $0 == .orange ? nil : $0.rawValue }), options: Accent.cueSwatches)
+                        HStack {
+                            Swatches(value: Binding(get: { settings.s.cueColor ?? "orange" },
+                                                    set: { settings.s.cueColor = $0 == "orange" ? nil : $0 }), options: CueColor.swatches)
+                            ColorPicker("", selection: Binding(get: { CueColor.color(settings.s.cueColor) },
+                                                               set: { settings.s.cueColor = CueColor.hex($0) }), supportsOpacity: false)  // Or 12-21: any colour
+                                .labelsHidden().accessibilityLabel("Any colour")
+                        }
                     }
                 }
                 Picker(selection: Binding(get: { settings.s.cueScreen ?? "active" }, set: { settings.s.cueScreen = $0 })) {
@@ -651,7 +656,7 @@ struct CuePage: View {
                 } label: { iconLabel("rectangle.on.rectangle", "Show the cue on") }
             }
         }
-        .animation(.snappy(duration: 0.25), value: grayWhen.wrappedValue)
+        .animation(.snappy(duration: 0.25), value: settings.s.parts)
         .navigationTitle("Cue")
     }
 }

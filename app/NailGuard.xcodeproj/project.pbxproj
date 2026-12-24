@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0032633B0A8C64985FE2EE48 /* CuePartsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FA9ABEA31011DF0A6FEDF1C /* CuePartsTests.swift */; };
 		03A611C9133FB9F3A633CA93 /* Merge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B6D859420CAD30DFD043548 /* Merge.swift */; };
 		1333BB8AE2C7A4F37EC7F3E3 /* Cloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = A83E7F04FFAB519CF83D9D3A /* Cloud.swift */; };
 		13DA1353F6089D41A8C9C7D2 /* Today.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0601B0537772AB8FDD4961A /* Today.swift */; };
@@ -70,6 +71,7 @@
 
 /* Begin PBXFileReference section */
 		043B036CA9286DC955E93D26 /* Drawings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Drawings.swift; sourceTree = "<group>"; };
+		0FA9ABEA31011DF0A6FEDF1C /* CuePartsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CuePartsTests.swift; sourceTree = "<group>"; };
 		10C46B3FCBE60853EBF90FDF /* NailGuard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NailGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		151C3B3CD2972426640121BA /* Widget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widget.swift; sourceTree = "<group>"; };
 		1ADAD094E474DBBB447B9B18 /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
@@ -144,6 +146,7 @@
 		D2E9491155C57E2B7E618697 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				0FA9ABEA31011DF0A6FEDF1C /* CuePartsTests.swift */,
 				43BB83BEE022CC885F2C1837 /* MergeTests.swift */,
 			);
 			path = Tests;
@@ -291,6 +294,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1333BB8AE2C7A4F37EC7F3E3 /* Cloud.swift in Sources */,
+				0032633B0A8C64985FE2EE48 /* CuePartsTests.swift in Sources */,
 				C90CB066AFEC4ED877105E92 /* GuardSettings.swift in Sources */,
 				FFB94664C1BC427D5DAFE33B /* Merge.swift in Sources */,
 				72C32AD6B7D622058A504544 /* MergeTests.swift in Sources */,

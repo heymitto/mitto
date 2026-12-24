@@ -27,6 +27,7 @@
 		CDC3B7AAC49AF40519DE8FD6 /* NailGuardWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2FFBDACD99F188A183AC2EE1 /* NailGuardWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		D60335ED6D48C9A016AB4D89 /* GuardSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A34FFF0B07A290880D0EAB37 /* GuardSettings.swift */; };
 		D68F8A5418BDEF9A2C764F57 /* BLEWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6329B786174AB759E91C8CA /* BLEWriter.swift */; };
+		DB9CAC58588B7D5BBD852F2D /* Pictures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B9D2336977ADD0345762509 /* Pictures.swift */; };
 		E0C4FED17356ED848699E550 /* Widget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C2CE9627580B196536E50F /* Widget.swift */; };
 		E3D5B08EB53BB8BC727A5A52 /* Today.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6321D42F61C711B0FA10D9B /* Today.swift */; };
 		E94D9C5EDE883A3AB9350522 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22C1AE7CE17A762CB59A1B99 /* SafariWebExtensionHandler.swift */; };
@@ -71,6 +72,7 @@
 		096D87B150E0C1F1F4B6AE4D /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
 		13113007462B69DFC31BF6B6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		16D758AC1F51570F4A3092F6 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		1B9D2336977ADD0345762509 /* Pictures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pictures.swift; sourceTree = "<group>"; };
 		20DC18A73BB1CFEA987E0927 /* BLEMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEMessage.swift; sourceTree = "<group>"; };
 		22C1AE7CE17A762CB59A1B99 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
 		2492D261DF7F2CB3DBF1B32B /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = background.js; sourceTree = "<group>"; };
@@ -141,6 +143,7 @@
 			children = (
 				847BECF1A3B999131274B1EC /* Cloud.swift */,
 				A34FFF0B07A290880D0EAB37 /* GuardSettings.swift */,
+				1B9D2336977ADD0345762509 /* Pictures.swift */,
 				16D758AC1F51570F4A3092F6 /* Theme.swift */,
 				E6321D42F61C711B0FA10D9B /* Today.swift */,
 			);
@@ -347,6 +350,7 @@
 				D60335ED6D48C9A016AB4D89 /* GuardSettings.swift in Sources */,
 				B9FB366AAE78B58403A6CF77 /* Home.swift in Sources */,
 				2C7B3CDAB783DCA5B26BF50D /* Live.swift in Sources */,
+				DB9CAC58588B7D5BBD852F2D /* Pictures.swift in Sources */,
 				27C550A6D7C638D05A5B91EB /* Tell.swift in Sources */,
 				8EBEE21D2B776A66392D2D70 /* Theme.swift in Sources */,
 				E3D5B08EB53BB8BC727A5A52 /* Today.swift in Sources */,

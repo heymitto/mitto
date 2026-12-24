@@ -29,7 +29,7 @@ def test_every_setting_the_app_writes_is_one_the_guard_reads_or_only_the_app_use
     app_keys = set(re.findall(r"^\s*var (\w+)", block, re.M))
     guard_reads = set(re.findall(r'got\.get\("(\w+)"', GUARD))
     assert app_keys == guard_reads | {"cue", "hidden", "gray", "alsoScreen", "keys", "dim", "fitW", "fitH", "apps", "allowedApps",
-                                      "camera", "pauseApps", "cueScreen", "theme", "accent", "cueColor", "glow"}  # cue look, menu list, gray screen, shortcuts: the app's own
+                                      "camera", "pauseApps", "cueScreen", "theme", "accent", "cueColor", "glow", "cues"}  # cue look, menu list, gray screen, shortcuts: the app's own
 
 
 def test_the_app_and_the_guard_name_the_same_habits():

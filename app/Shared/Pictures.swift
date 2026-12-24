@@ -19,7 +19,7 @@ enum Questions {
 /// What's New, newest first, in the words of each day's work.
 enum News {
     static let days: [(String, [String])] = [
-        ("21 December", ["A new name: Mitto", "Write to us, or report a problem, from Support", "Help Mitto keep growing, if you like"]),
+        ("21 December", ["A new name: Mitto", "Glow around the whole screen, and any two cues together", "Write to us, or report a problem, from Support", "Help Mitto keep growing, if you like"]),
         ("20 December", ["Face: a hand on your cheeks, chin or forehead", "Fingers is now Mouth", "Posture: a save waits for you to sit still, and asks again when the camera or screen moves", "Choose how the icon looks while paused", "Pause until you resume", "The glow’s size",
                          "The menu’s copy on Menu bar, in words, and it stays put", "Answers to common questions in Support",
                          "System, Light or Dark, and six colours", "The notch cue in any of those colours",
@@ -35,9 +35,8 @@ enum News {
 /// Settings › Cue: the top of a Mac screen with the cue as it is set. Its shapes follow the real cue (Cue.swift): the
 /// pill is the notch plus a wing each side, the habit's symbol in the cue colour, the line filling under it.
 struct CuePicture: View {
-    let style: String  // pill | glow | screen
-    let color: Accent
-    let grayWhen: String  // never | sound | instead
+    let parts: [String]  // up to two of pill | glow | edges | gray (GuardSettings.parts)
+    let color: String?  // GuardSettings.cueColor
     let gray: Bool
     let dim: Double
     var glow: Double = 1
@@ -45,17 +44,21 @@ struct CuePicture: View {
     static let notch = CGSize(width: 92, height: 15)
 
     var body: some View {
-        let dark = scheme == .dark, n = CuePicture.notch
+        let dark = scheme == .dark, n = CuePicture.notch, tint = CueColor.color(color, light: !dark)
+        let grayed = parts.contains("gray")
         ZStack(alignment: .top) {
             desktop(dark)
-                .grayscale(grayWhen != "never" && gray ? 1 : 0)
-                .overlay(Color.black.opacity(grayWhen != "never" ? dim : 0))
-            if style == "glow" {
+                .grayscale(grayed && gray ? 1 : 0)
+                .overlay(Color.black.opacity(grayed ? dim : 0))
+            if parts.contains("edges") {  // the whole screen's edge (Or 12-21)
+                Rectangle().strokeBorder(tint, lineWidth: 9 * glow).blur(radius: 6 * glow)
+            }
+            if parts.contains("glow") {
                 UnevenRoundedRectangle(bottomLeadingRadius: 10, bottomTrailingRadius: 10)
-                    .fill(Accent.rgb(dark ? color.cue : color.cueLight))
+                    .fill(tint)
                     .frame(width: n.width + 10 * glow, height: n.height + 6 * glow).blur(radius: 6 * glow).opacity(0.8)
             }
-            if style == "pill" {
+            if parts.contains("pill") {
                 pill
             } else {
                 UnevenRoundedRectangle(bottomLeadingRadius: 6, bottomTrailingRadius: 6).fill(Color.black)
@@ -65,12 +68,12 @@ struct CuePicture: View {
         .frame(maxWidth: .infinity).frame(height: 104)
         .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 15, style: .continuous).strokeBorder(Color.primary.opacity(0.1), lineWidth: 1))
-        .animation(.snappy(duration: 0.25), value: "\(style)\(color)\(grayWhen)\(gray)\(dim)\(glow)")
+        .animation(.snappy(duration: 0.25), value: "\(parts)\(color)\(gray)\(dim)\(glow)")
         .accessibilityHidden(true)
     }
 
     private var pill: some View {
-        let w = CuePicture.notch.width + 70, c = Accent.rgb(color.cue)
+        let w = CuePicture.notch.width + 70, c = CueColor.color(color)
         return ZStack(alignment: .topLeading) {
             UnevenRoundedRectangle(bottomLeadingRadius: 9, bottomTrailingRadius: 9).fill(Color.black)
             Image(systemName: Habit.fingers.symbol).font(.system(size: 9, weight: .semibold)).foregroundStyle(c)

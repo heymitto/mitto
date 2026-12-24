@@ -143,14 +143,18 @@ struct SettingsView: View {
     @ViewBuilder func habitBody(_ h: Habit) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             let needsPosture = h == .posture && !store.postureSaved
-            row("menubar.rectangle", "Show in the menu") {  // the watching switch is the row's own, above (Or 12-21)
+            row("eye", "Watching") {  // the same on/off as the menu's switch; the row above shows it in the menu (Or 12-21)
                 if h != .phone || linked {  // audit 16: Try it sits beside what it tries
                     Button("Try it") { CueController.shared.tryIt(h, sound: store.settings.sounds[h.rawValue] ?? "") }
                         .buttonStyle(.angel)
-                        .help("Shows this habit’s cue and plays its sound, with its own timing.")
+                        .help("Shows this habit’s cue and plays its sound.")
                 }
-                Toggle("", isOn: Binding(get: { store.inMenu(h) }, set: { store.setInMenu(h, $0) }))
-                    .toggleStyle(MenuSwitch()).labelsHidden().accessibilityLabel("\(h.name) in the menu")
+                Toggle("", isOn: Binding(get: { store.switchOn(h) },
+                                         set: { on in on && !store.inMenu(h) ? store.setInMenu(h, true) : store.set(h, on) }))
+                    .toggleStyle(MenuSwitch()).labelsHidden()
+                    .disabled(needsPosture)
+                    .help(needsPosture ? "Save your posture first, below." : "")
+                    .accessibilityLabel("Watching \(h.name)")
             }
             if h == .phone { ConnectCard(look: look).padding(.vertical, 8) }
             if h != .phone || linked {
@@ -327,94 +331,95 @@ struct SettingsView: View {
     }()
     var hasNotch: Bool { NSScreen.screens.contains { $0.safeAreaInsets.top > 0 } }
 
-    /// Never | when it sounds | instead of the pill, kept in the two keys the cue already reads (cue, alsoScreen).
-    var grayWhen: Binding<String> {
-        Binding(get: { store.screenCue ? "instead" : store.settings.alsoScreen == true ? "sound" : "never" },
-                set: { v in
-                    var s = store.settings
-                    if v == "instead" { s.cue = "screen" } else if s.cue == "screen" { s.cue = "pill" }
-                    s.alsoScreen = v == "sound"
-                    store.settings = s
-                })
-    }
-
-    var tryIt: some View {
-        Button("Try it") {
-            let h = Habit.allCases.first { store.isOn($0) } ?? .fingers
-            CueController.shared.tryIt(h, sound: store.settings.sounds[h.rawValue] ?? "")
+    /// One cue as a small picture of itself; a tap picks it (up to two, GuardSettings.pick) and shows it once.
+    func tile(_ p: String, _ name: String) -> some View {
+        let parts = store.settings.parts, on = parts.contains(p)
+        return Button {
+            withAnimation(.snappy(duration: 0.2)) { store.settings.pick(p, !on) }
+            if !on { if p == "gray" { Gray.shared.preview() } else { CueController.shared.peek() } }
+        } label: {
+            VStack(spacing: 7) {
+                CuePicture(parts: [p], color: store.settings.cueColor,
+                           gray: store.gray, dim: store.dim, glow: store.settings.safeGlow)
+                    .frame(width: 300).scaleEffect(0.5).frame(width: 150, height: 52)
+                    .padding(4).overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(on ? Color.angel : Color.clear, lineWidth: 2))
+                HStack(spacing: 5) {
+                    Image(systemName: on ? "checkmark.circle.fill" : "circle").foregroundStyle(on ? Color.angel : look.grey)
+                    Text(name).font(.system(size: 12, weight: on ? .semibold : .regular))
+                }
+            }
+            .frame(maxWidth: .infinity).contentShape(Rectangle())
         }
-        .buttonStyle(.angel)
+        .buttonStyle(.plain)
+        .help(on && parts.count == 1 ? "Pick another first: one always shows." : "")
+        .accessibilityLabel(name).accessibilityAddTraits(on ? .isSelected : [])
     }
 
     var cue: some View {
         VStack(alignment: .leading, spacing: 0) {
             header("Cue")
-            CuePicture(style: store.settings.cue, color: Accent(rawValue: store.settings.cueColor ?? "") ?? .orange,
-                       grayWhen: grayWhen.wrappedValue, gray: store.gray, dim: store.dim, glow: store.settings.safeGlow)  // Or 12-20: see it, not guess
-                .padding(.bottom, 18)
+            Card(look: look, title: "When it catches you, show") {  // Or 12-21: picture tiles, up to two
+                let all = [("pill", hasNotch ? "Pill" : "Pill from the top"), ("glow", "Notch glow"), ("edges", "Screen glow"), ("gray", "Gray and dim")]
+                    .filter { hasNotch || $0.0 != "glow" }
+                HStack(alignment: .top, spacing: 12) {
+                    ForEach(all, id: \.0) { p, name in tile(p, name) }
+                }
+                .padding(.vertical, 12)
+                HStack {
+                    Spacer()
+                    Button("Try it") {
+                        let h = Habit.allCases.first { store.isOn($0) } ?? .fingers
+                        CueController.shared.tryIt(h, sound: store.settings.sounds[h.rawValue] ?? "")
+                    }
+                    .buttonStyle(AngelButton(prominent: true))
+                    Spacer()
+                }
+                .padding(.bottom, 12)
+            }
+            .padding(.bottom, 18)
             Card(look: look) {
-                if store.screenCue {
-                    row("eye", "See it once") { tryIt }
-                } else {
-                    row("capsule", "Style") {
-                        Picker("", selection: $store.settings.cue) {
-                            Text(hasNotch ? "Pill from the notch" : "Pill from the top edge").tag("pill")
-                            if hasNotch { Text("Glow around the notch").tag("glow") }
-                        }
-                        .labelsHidden().fixedSize()
-                        tryIt
-                    }
-                    if hasNotch && store.settings.cue == "pill" {  // screen check 12-18 card 6A: only the pill has a fit
-                        Divided()
-                        fit("arrow.left.and.right", "Notch fit: width", \.fitW, nil, ("Narrower", "Wider"))
-                        Divided()
-                        fit("arrow.up.and.down", "Notch fit: height", \.fitH, nil, ("Shorter", "Taller"))
-                    }
-                    if hasNotch && store.settings.cue == "glow" {  // Or 12-20 "how big, small etc they could see the glow"
-                        Divided()
-                        row("light.max", "Glow size") {
-                            Text("Smaller").font(.system(size: 11)).foregroundStyle(look.grey)
-                            Slider(value: Binding(get: { store.settings.safeGlow },
-                                                  set: { store.settings.glow = abs($0 - 1) < 0.05 ? nil : ($0 * 10).rounded() / 10; CueController.shared.peek() }),
-                                   in: 0.5...1.8)
-                                .frame(width: 140).labelsHidden().accessibilityLabel("Glow size")
-                            Text("Bigger").font(.system(size: 11)).foregroundStyle(look.grey)
-                        }
-                    }
-                }
-                Divided()  // settings audit 12-16 pick: Style first, then gray and dim
-                row("circle.lefthalf.filled", "Gray and dim the screen") {
-                    Picker("", selection: grayWhen) {
-                        Text("Never").tag("never")
-                        Text("When it sounds").tag("sound")
-                        Text("Instead of the pill").tag("instead")
-                    }
-                    .labelsHidden().fixedSize()
-                }
-                if grayWhen.wrappedValue != "never" {
+                let parts = store.settings.parts
+                if hasNotch && !Set(parts).isDisjoint(with: ["pill", "glow"]) {  // Or 12-21: only the cues that hug the notch
+                    fit("arrow.left.and.right", "Notch fit: width", \.fitW, nil, ("Narrower", "Wider"))
                     Divided()
-                    row("drop.halffull", "Gray") {
-                        Toggle("", isOn: Binding(get: { store.gray }, set: { store.settings.gray = $0 }))
-                            .toggleStyle(MenuSwitch()).labelsHidden()
+                    fit("arrow.up.and.down", "Notch fit: height", \.fitH, nil, ("Shorter", "Taller"))
+                    Divided()
+                }
+                if (hasNotch && parts.contains("glow")) || parts.contains("edges") {  // Or 12-20 "how big, small etc they could see the glow"
+                    row("light.max", "Glow size") {
+                        Text("Smaller").font(.system(size: 11)).foregroundStyle(look.grey)
+                        Slider(value: Binding(get: { store.settings.safeGlow },
+                                              set: { store.settings.glow = abs($0 - 1) < 0.05 ? nil : ($0 * 10).rounded() / 10; CueController.shared.peek() }),
+                               in: 0.5...1.8)
+                            .frame(width: 140).labelsHidden().accessibilityLabel("Glow size")
+                        Text("Bigger").font(.system(size: 11)).foregroundStyle(look.grey)
                     }
                     Divided()
-                    row("sun.min", "Dim") {
-                        Slider(value: Binding(get: { store.dim }, set: { store.settings.dim = ($0 * 20).rounded() / 20 }), in: 0...0.7)
-                            .frame(width: 160).labelsHidden()
-                            .accessibilityLabel("Dim the screen")
+                }
+                if parts.contains("gray") {  // Or 12-21: no separate Gray switch; the slider grays and dims the screen while it moves
+                    row("sun.min", "How dark") {
+                        Text("Lighter").font(.system(size: 11)).foregroundStyle(look.grey)
+                        Slider(value: Binding(get: { store.dim }, set: { store.settings.dim = ($0 * 20).rounded() / 20; Gray.shared.preview() }), in: 0...0.7)
+                            .frame(width: 140).labelsHidden()
+                            .accessibilityLabel("How dark the screen gets")
+                        Text("Darker").font(.system(size: 11)).foregroundStyle(look.grey)
                     }
+                    Divided()
                 }
                 if !store.screenCue {  // Or 12-20: the symbol, line and glow in any colour; it shows on the notch while picked
-                    Divided()
                     row("paintpalette", "Color") {
-                        Swatches(value: Binding(get: { Accent(rawValue: store.settings.cueColor ?? "") ?? .orange },
-                                                set: { store.settings.cueColor = $0 == .orange ? nil : $0.rawValue; CueController.shared.peek() }),
-                                 options: Accent.cueSwatches)
+                        Swatches(value: Binding(get: { store.settings.cueColor ?? "orange" },
+                                                set: { store.settings.cueColor = $0 == "orange" ? nil : $0; CueController.shared.peek() }),
+                                 options: CueColor.swatches)
+                        ColorPicker("", selection: Binding(get: { CueColor.color(store.settings.cueColor) },
+                                                           set: { store.settings.cueColor = CueColor.hex($0); CueController.shared.peek() }),
+                                    supportsOpacity: false)  // Or 12-21: any colour
+                            .labelsHidden().help("Any colour").accessibilityLabel("Any colour")
                     }
+                    Divided()
                 }
-                Divided()
                 row("rectangle.on.rectangle", "Show the cue on") {
-                    Picker("", selection: Binding(get: { store.settings.cueScreen ?? "active" }, set: { store.settings.cueScreen = $0 })) {
+                    Picker("", selection: Binding(get: { store.settings.cueScreen ?? "active" }, set: { store.settings.cueScreen = $0; CueController.shared.peek() })) {  // shows where
                         Text("Active screen").tag("active")  // audit 17: the same short words as the iPhone
                         Text("Mouse’s screen").tag("mouse")
                         Text("Main screen").tag("main")

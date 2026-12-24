@@ -31,6 +31,7 @@ struct GuardSettings: Codable, Equatable {
     var accent: String? = nil  // Accent: violet (nil) and five more; both apps
     var cueColor: String? = nil  // an Accent for the notch cue's symbol, line and glow; nil = orange
     var glow: Double? = nil  // the glow's size, 0.5...1.8 (Or 12-20 "how big, small"); nil = 1
+    var cues: [String]? = nil  // up to two of pill | glow | edges | gray (Or 12-21); nil = cue + alsoScreen
 }
 
 /// What the guard and its helpers start with: a short fixed list, never the app's whole environment (audit 12-23:
@@ -42,11 +43,41 @@ func cleanEnvironment(_ env: [String: String]) -> [String: String] {
 }
 
 extension GuardSettings {
+    static let cueParts = ["pill", "glow", "edges", "gray"]
+    /// The cue's parts, up to two (Or 12-21 "glow+progressbar or glow+graydim"); older files: cue + alsoScreen.
+    /// A file edited by hand or an older phone can hold anything: unknown names and repeats are dropped, the pill
+    /// and the notch glow never both stay, two at most, and never none (a habit always shows something).
+    var parts: [String] {
+        var c: [String] = []
+        for p in cues ?? [] where Self.cueParts.contains(p) && !c.contains(p) {
+            if (p == "pill" || p == "glow") && (c.contains("pill") || c.contains("glow")) { continue }
+            if c.count < 2 { c.append(p) }
+        }
+        if !c.isEmpty { return c }
+        if cue == "screen" { return ["gray"] }
+        return [Self.cueParts.contains(cue) ? cue : "pill"] + (alsoScreen == true ? ["gray"] : [])
+    }
     /// The sliders' own limits, kept when the number came from a file or the phone (dim 1 would black the screen out).
     var safeDim: Double { min(0.7, max(0, dim ?? 0.3)) }
     var safeGlow: Double { min(1.8, max(0.5, glow ?? 1)) }
     var safeFitW: Double { min(10, max(-10, fitW ?? 0)) }
     var safeFitH: Double { min(10, max(-10, fitH ?? 0)) }
+
+    /// One part on or off. Two at most: a third replaces the older one; the pill and the notch glow share the
+    /// notch, so each replaces the other. The last part stays on, so a habit always shows something.
+    mutating func pick(_ p: String, _ on: Bool) {
+        var c = parts
+        if on {
+            guard !c.contains(p) else { return }
+            if p == "pill" || p == "glow" { c.removeAll { $0 == "pill" || $0 == "glow" } }
+            if c.count >= 2 { c.removeFirst() }
+            c.append(p)
+        } else {
+            guard c.count > 1 else { return }
+            c.removeAll { $0 == p }
+        }
+        cues = c
+    }
 }
 
 /// One habit page's own values. Steps and defaults are the guard's (STEPS in nail_guard.py; run.sh for hands off).

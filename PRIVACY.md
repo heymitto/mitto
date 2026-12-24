@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated: 21 December 2026.
+Last updated: 23 December 2026.
 
 Mitto is built so that what the camera sees stays on your Mac. This page covers what the app reads, what it keeps, and what, if anything, leaves your Mac.
 
@@ -31,6 +31,10 @@ The app also writes a log at `~/Library/Logs/nail-guard.log`, listing when it st
 - **iCloud, if you use it.** If you are signed in to iCloud, your settings and today's counts sync between your own devices through your private iCloud database. Apple stores that data under your Apple Account. The developer cannot see it.
 - **The iPhone link, if you set it up.** Your iPhone tells your Mac only "open" or "closed" when one of the apps you chose opens or closes. It never says which app. The message goes over your home Wi-Fi or Bluetooth, directly to your Mac.
 - **Links you press.** The email, GitHub and Buy Me a Coffee buttons open your own mail app or browser. Nothing is sent until you send it.
+
+## The website demo
+
+heymitto.com lets you try Mitto with your browser's camera. The picture is read inside that browser tab and is never sent or saved. The demo itself is Google's MediaPipe, which your browser downloads from jsDelivr and Google when you turn the camera on, so those two see a normal download request (your IP address and browser). Leave the tab and the camera turns off.
 
 ## Your choices
 
