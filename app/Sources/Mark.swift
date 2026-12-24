@@ -49,11 +49,13 @@ enum Mark {
     /// The menu bar marks a person can pick in Settings › General (Or 12-18: "add more options ... think about guard,
     /// shield, angel"). Wings is the app icon and the default.
     enum Style: String, CaseIterable, Identifiable {
-        case wings, angel, guardian, shield, feather, watcher, heart, haloShield, figure, wing
+        case wings, mitto, mittoFilled, angel, guardian, shield, feather, watcher, heart, haloShield, figure, wing
         var id: String { rawValue }
         var name: String {
             switch self {
             case .wings: "Wings"
+            case .mitto: "Mitto"
+            case .mittoFilled: "Mitto, filled"
             case .angel: "Angel"
             case .guardian: "Guard"
             case .shield: "Shield"
@@ -160,6 +162,8 @@ enum Mark {
             all.append((robe.copy(strokingWithWidth: 3, lineCap: .round, lineJoin: .round, miterLimit: 4).union(robe), false))
             all.append((CGPath(ellipseIn: CGRect(x: 43, y: 49, width: 14, height: 14), transform: nil), false))
             all.append((ring(CGRect(x: 40, y: 67, width: 20, height: 7), 3.4), false))
+        case .mitto, .mittoFilled:  // the app icon's creature: a picture traced from the icon, not paths (Wings.bitmap)
+            break
         case .wing:  // one wing, large
             var fit = CGAffineTransform(translationX: 50, y: 40).scaledBy(x: 1.08, y: 1.08).translatedBy(x: -72, y: -43)
             all += wing(detail: detail).map { ($0.copy(using: &fit)!, false) }
