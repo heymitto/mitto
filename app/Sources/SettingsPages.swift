@@ -38,7 +38,7 @@ extension SettingsView {
                 ForEach(Habit.allCases) { h in
                     let on = store.switchOn(h), open = openHabit == h
                     HStack(spacing: 12) {
-                        Image(systemName: h.symbol).font(.system(size: 13)).foregroundStyle(Color.angel).frame(width: 20, height: 20)
+                        Image(systemName: h.symbol).font(.system(size: 15)).foregroundStyle(Color.angel).frame(width: 22, height: 22)
                         Text(h.name).font(.system(size: 14, weight: .medium))
                         if on { Circle().fill(SettingsView.green).frame(width: 6, height: 6).accessibilityLabel("watched") }
                         Spacer(minLength: 8)
@@ -69,7 +69,7 @@ extension SettingsView {
                         let chosen = store.menuMark == m
                         Button { withAnimation(.snappy(duration: 0.2)) { store.menuMark = m } } label: {
                             Image(nsImage: Wings.image(m)).renderingMode(.template).resizable().scaledToFit()
-                                .frame(width: 32, height: 26)
+                                .frame(width: 22, height: 18)  // Or 12-24 "the icons in the picture are too big": menu bar size
                                 .foregroundStyle(chosen ? Color.angel : Color.primary)
                                 .frame(width: 56, height: 46)
                                 .background(RoundedRectangle(cornerRadius: 9).fill(chosen ? Color.angel.opacity(0.14) : Color.primary.opacity(0.06)))
@@ -187,7 +187,7 @@ extension SettingsView {
                     if i > 0 { Divided() }
                     let open = openQuestion == i
                     HStack(spacing: 12) {
-                        Image(systemName: "questionmark.circle").font(.system(size: 13)).foregroundStyle(Color.angel).frame(width: 20, height: 20)
+                        Image(systemName: "questionmark.circle").font(.system(size: 15)).foregroundStyle(Color.angel).frame(width: 22, height: 22)
                         Text(qa.0).font(.system(size: 14, weight: .medium))
                         Spacer(minLength: 8)
                         Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(look.grey)

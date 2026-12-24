@@ -13,21 +13,10 @@ enum Wings {
         return out
     }
 
-    /// The creature marks (Or 12-24 "keep the wings and make a creature icons as well"): the app icon's own lines,
-    /// thickened to read at 22 pt, from the app icon.
-    private static func bitmap(_ style: Mark.Style) -> CGImage? {
-        let name = style == .mitto ? "MarkMitto" : style == .mittoFilled ? "MarkMittoFilled" : nil
-        return name.flatMap { NSImage(named: $0) }.flatMap { $0.cgImage(forProposedRect: nil, context: nil, hints: nil) }
-    }
-
     private static func draw(_ style: Mark.Style, paused: Bool, sign: Bool) -> NSImage {
         let size = NSSize(width: 22, height: 17.6), scale: CGFloat = 4
         let ctx = CGContext(data: nil, width: Int(size.width * scale), height: Int(size.height * scale), bitsPerComponent: 8,
                             bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
-        if let mark = bitmap(style) {  // centred, full width
-            let h = CGFloat(mark.height) * CGFloat(ctx.width) / CGFloat(mark.width)
-            ctx.draw(mark, in: CGRect(x: 0, y: (CGFloat(ctx.height) - h) / 2, width: CGFloat(ctx.width), height: h))
-        }
         ctx.scaleBy(x: size.width * scale / 100, y: size.height * scale / 80)
         Mark.draw(ctx, detail: 5, style: style, gap: 1.6) { c, p in c.addPath(p); c.setFillColor(.black); c.fillPath() }
         // one finished bitmap, then faded as a whole, so the cut lines between feathers never show darker overlaps
