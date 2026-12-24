@@ -34,7 +34,7 @@ The app may change or stop being offered at any time. These terms may change too
 
 ## 8. Name and icon
 
-"Mitto" and its wings icon belong to the developer and are not covered by the code license ([TRADEMARKS.md](TRADEMARKS.md)).
+"Mitto" and its icon belong to the developer and are not covered by the code license ([TRADEMARKS.md](TRADEMARKS.md)).
 
 ## Contact
 

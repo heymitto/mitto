@@ -112,7 +112,7 @@ struct SettingsView: View {
     /// One setting: its icon (Or 12-16 "add icons to each title/line"), name, the line under it, the control.
     func row<R: View>(_ icon: String?, _ name: String, _ sub: String? = nil, @ViewBuilder right: () -> R) -> some View {
         HStack(spacing: 12) {
-            if let icon { Image(systemName: icon).font(.system(size: 15)).foregroundStyle(Color.angel).frame(width: 22, height: 22) }  // Or 12-20: icons in colour
+            if let icon { Image(systemName: icon).font(.system(size: 13)).foregroundStyle(Color.angel).frame(width: 20, height: 20) }  // Or 12-20: icons in colour; 12-24 "smaller"
             VStack(alignment: .leading, spacing: 1) {  // the line under each setting, as Vorssaint and Raycast do
                 Text(name).font(.system(size: 14, weight: .medium)).lineLimit(1).fixedSize()  // DESIGN.md §8: a title never wraps
                 if let sub { Text(sub).font(.system(size: 11)).foregroundStyle(look.grey).fixedSize(horizontal: false, vertical: true) }
@@ -592,8 +592,11 @@ struct SettingsView: View {
                     .frame(minHeight: 44)
                     Divided()
                 }
-                HStack {
-                    if (store.settings.pauseApps ?? []).isEmpty { Text("Add an app, like Zoom or FaceTime").font(.system(size: 13, weight: .medium)) }
+                HStack(spacing: 10) {
+                    if (store.settings.pauseApps ?? []).isEmpty {
+                        Image(systemName: "plus.app").font(.system(size: 13)).foregroundStyle(Color.angel).frame(width: 20, height: 20)
+                        Text("Add an app, like Zoom or FaceTime").font(.system(size: 13, weight: .medium))
+                    }
                     Spacer(minLength: 8)
                     Button("Add app…") { addPauseApp() }.buttonStyle(.angel)
                 }

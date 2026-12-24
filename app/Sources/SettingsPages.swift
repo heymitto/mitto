@@ -38,7 +38,7 @@ extension SettingsView {
                 ForEach(Habit.allCases) { h in
                     let on = store.switchOn(h), open = openHabit == h
                     HStack(spacing: 12) {
-                        Image(systemName: h.symbol).font(.system(size: 15)).foregroundStyle(Color.angel).frame(width: 22, height: 22)
+                        Image(systemName: h.symbol).font(.system(size: 13)).foregroundStyle(Color.angel).frame(width: 20, height: 20)
                         Text(h.name).font(.system(size: 14, weight: .medium))
                         if on { Circle().fill(SettingsView.green).frame(width: 6, height: 6).accessibilityLabel("watched") }
                         Spacer(minLength: 8)
@@ -187,7 +187,7 @@ extension SettingsView {
                     if i > 0 { Divided() }
                     let open = openQuestion == i
                     HStack(spacing: 12) {
-                        Image(systemName: "questionmark.circle").font(.system(size: 15)).foregroundStyle(Color.angel).frame(width: 22, height: 22)
+                        Image(systemName: "questionmark.circle").font(.system(size: 13)).foregroundStyle(Color.angel).frame(width: 20, height: 20)
                         Text(qa.0).font(.system(size: 14, weight: .medium))
                         Spacer(minLength: 8)
                         Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(look.grey)

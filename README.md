@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/Assets.xcassets/AppIcon.appiconset/icon-256@1x.png" width="128" alt="Mitto icon: golden wings on deep blue">
+  <img src="app/Assets.xcassets/AppIcon.appiconset/icon-256@1x.png" width="128" alt="Mitto icon: a sly creature peeking up from the bottom edge">
 </p>
 
 <h1 align="center">Mitto</h1>
@@ -79,4 +79,4 @@ Mitto is free and open source. If it helps you, you can [buy me a coffee](https:
 
 ## License
 
-GNU General Public License, version 3. See [LICENSE](LICENSE). "Mitto" and its wings icon are not covered by the license; see [TRADEMARKS.md](TRADEMARKS.md).
+GNU General Public License, version 3. See [LICENSE](LICENSE). "Mitto" and its icon are not covered by the license; see [TRADEMARKS.md](TRADEMARKS.md).

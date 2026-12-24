@@ -12,7 +12,7 @@ its widget and the iPhone app). No raw colour, font size or gap outside this fil
 
 ## 1. Visual thesis
 - **Idea:** a quiet guardian that only speaks when you slip; the apps stay out of the way and look like the system.
-- **Visual source:** the app mark, gold-and-violet heraldic wings (`app/Sources/Mark.swift`, `tools/make_icons.swift`).
+- **Visual source:** the app icon, a sly creature peeking up from the bottom edge (made in Google Flow); the menu bar mark, gold-and-violet wings (`app/Sources/Mark.swift`).
 - **Reference standard vs banned motif:** Apple's own Settings and Screen Time | standard: native rows, one accent,
   values on the right | banned motif: copying Screen Time's charts or colours.
 
@@ -32,7 +32,7 @@ its widget and the iPhone app). No raw colour, font size or gap outside this fil
 | warning | system `.orange` | system `.orange` | Problems only (not running, no camera). Never decoration. |
 | ok | system `.green` | system `.green` | Connected / watching dot. |
 | grounds, ink | system | system | `windowBackgroundColor`, `.primary`, `.secondary`. Never pure hex. |
-**Appearance (Or 12-20).** `Accent`: violet (default, the icon's) plus blue, teal, green, orange, pink, each a `base` (square and light-mode accent, at least 4.5:1 under white text) and a `dark` (accent on black). `ramp` is mixed from them. Theme: System, Light or Dark. Both live in settings.json (`accent`, `theme`), so the Mac and the iPhone change together. The app icon and menu bar wings stay violet and gold.
+**Appearance (Or 12-20).** `Accent`: violet (default, the icon's) plus blue, teal, green, orange, pink, each a `base` (square and light-mode accent, at least 4.5:1 under white text) and a `dark` (accent on black). `ramp` is mixed from them. Theme: System, Light or Dark. Both live in settings.json (`accent`, `theme`), so the Mac and the iPhone change together. The app icon and the menu bar wings keep their own colours.
 
 The notch cue is orange by default (`cueColor`, Cue.swift, Settings › Cue › Color): it is the warning itself, seen on the screen edge.
 

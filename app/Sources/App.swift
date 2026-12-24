@@ -8,6 +8,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var previewWindows: [NSWindow] = []
 
     func applicationDidFinishLaunching(_ n: Notification) {
+        // The icon from this app's own file: macOS keeps the icon of an older build with the same version (it showed
+        // the wings in About after the creature came in, 12-24), and About and Coffee draw this one.
+        if let i = Bundle.main.url(forResource: "AppIcon", withExtension: "icns").flatMap(NSImage.init(contentsOf:)) {
+            NSApp.applicationIconImage = i
+        }
         Store.shared.applyLook()
         if let mode = AppDelegate.preview {
             NSApp.appearance = NSAppearance(named: mode == "dark" ? .darkAqua : .aqua)
