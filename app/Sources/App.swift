@@ -12,7 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let mode = AppDelegate.preview {
             NSApp.appearance = NSAppearance(named: mode == "dark" ? .darkAqua : .aqua)
             show("Menu preview", MenuView(), at: NSPoint(x: 80, y: 120))
-            for (i, page) in Page.allCases.filter({ $0.habit == nil }).enumerated() {  // a habit opens on Menu bar
+            for (i, page) in Page.allCases.filter({ $0.habit == nil || $0 == .phone }).enumerated() {  // Phone: its setup card
                 show("Settings preview \(page.rawValue)", SettingsView(page: page), at: NSPoint(x: 460 + i * 40, y: 120 + i * 40))
             }
             show("Coffee preview", CoffeeSheet(look: Look(dark: mode == "dark")), at: NSPoint(x: 120, y: 160))

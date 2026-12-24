@@ -32,7 +32,9 @@ final class Connect: ObservableObject {
     @Published var sendLine: [Bool: String] = [:]  // by "allowed": what the last Send did
     @Published var pairing = false
     @Published var pairLine = ""
-    @Published var paired = FileManager.default.fileExists(atPath: folder + "ble_phone")
+    /// Test only: the preview shows a new user's card (no iPhone linked, this Wi-Fi not yet home).
+    static let newUser = AppDelegate.preview != nil && ProcessInfo.processInfo.environment["NAILGUARD_NEW_USER"] != nil
+    @Published var paired = FileManager.default.fileExists(atPath: folder + "ble_phone") && !Connect.newUser
     let links: [String: String] = {
         guard let d = FileManager.default.contents(atPath: codeFolder + "shortcut_links.json"),
               let j = try? JSONSerialization.jsonObject(with: d) as? [String: String] else { return [:] }
@@ -136,21 +138,27 @@ final class Connect: ObservableObject {
         do { try p.run() } catch { pairing = false; pairLine = "Could not start: \(error.localizedDescription)" }
     }
 
-    /// The link answers only on a network marked home (iphone.py). Setup on this Mac marks the one it is on now
-    /// (publish 12-21: a downloaded app has no `iphone.py setup` to run), so the first scan is heard.
-    @Published var homeLine = ""
+    /// The link answers only on a network marked home (iphone.py). You mark it yourself with "This is my home Wi-Fi"
+    /// (audit 12-23, Or "do it all": opening the page used to mark any Wi-Fi, a café's too, as home).
+    @Published var homeLine = ""  // why marking failed; empty otherwise
+    @Published var isHome: Bool?  // the Wi-Fi this Mac is on now counts as home; nil until checked
+    func checkHome() { if !Connect.newUser { runHome("is-home") { [weak self] ok in self?.isHome = ok } } }
     func markHome() {
+        runHome("home") { [weak self] _ in
+            self?.checkHome()
+            self?.homeLine = FileManager.default.fileExists(atPath: folder + "home_networks.json")
+                ? "" : "No Wi-Fi found. Join your home Wi-Fi, then press this again."
+        }
+    }
+    private func runHome(_ command: String, then: @escaping (Bool) -> Void) {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: python)
         p.currentDirectoryURL = URL(fileURLWithPath: codeFolder)
         p.environment = guardEnvironment()
-        p.arguments = pythonFlags + ["iphone.py", "home"]
-        p.terminationHandler = { [weak self] p in
-            DispatchQueue.main.async {
-                self?.homeLine = p.terminationStatus == 0 && FileManager.default.fileExists(atPath: folder + "home_networks.json")
-                    ? "This Wi-Fi now counts as home: your iPhone is heard here."
-                    : "Join your home Wi-Fi, then open this page again: your iPhone is heard only at home."
-            }
+        p.arguments = pythonFlags + ["iphone.py", command]
+        p.terminationHandler = { p in
+            let ok = p.terminationStatus == 0
+            DispatchQueue.main.async { then(ok) }
         }
         try? p.run()
     }
@@ -280,13 +288,28 @@ struct ConnectCard: View {
                 }
             }
             .frame(minHeight: 44)
-            .onAppear { if !linked { c.markHome() } }
+            .onAppear { c.checkHome() }
+            if !linked || open {
+                Divided()
+                HStack(spacing: 10) {  // first: the iPhone is heard only on a Wi-Fi marked home
+                    Image(systemName: "wifi").font(.system(size: 13)).foregroundStyle(look.grey).frame(width: 20, height: 20)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("Home Wi-Fi").font(.system(size: 13, weight: .medium))
+                        if !c.homeLine.isEmpty { Text(c.homeLine).font(.system(size: 11)).foregroundStyle(look.grey) }  // status (L-81)
+                    }
+                    .padding(.vertical, 6)
+                    Spacer()
+                    if c.isHome == true {
+                        Label("Home", systemImage: "checkmark.circle.fill").foregroundStyle(.green).font(.system(size: 12))
+                    } else {
+                        Button("This is home") { c.markHome() }.buttonStyle(.angelProminent)
+                    }
+                }
+                .frame(minHeight: 44)
+            }
             if !linked {
                 Divided()
                 AppSource(allowed: false, look: look)
-                if !c.homeLine.isEmpty {
-                    Text(c.homeLine).font(.system(size: 11)).foregroundStyle(look.grey).padding(.bottom, 10)
-                }
             }
             if packedGuard == nil && (!linked || open || !c.paired) {  // the Bluetooth helper is not in the download yet
                 Divided()

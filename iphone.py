@@ -591,6 +591,8 @@ if __name__ == "__main__":
         setup()
     elif sys.argv[1:] == ["home"]:
         print("This network is now home." if remember_home() else "No router found on this network.")
+    elif sys.argv[1:] == ["is-home"]:  # the Mac app's Phone card: exit 0 when the network this Mac is on is home
+        sys.exit(0 if home_ip(networks(), load_homes()) else 1)
     elif sys.argv[1:] == ["export"]:
         export()
     elif sys.argv[1:2] == ["make"] and len(sys.argv) >= 4 and sys.argv[2] in NAMES:
